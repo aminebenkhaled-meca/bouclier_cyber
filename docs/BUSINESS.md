@@ -1,6 +1,6 @@
 # Business idea et positionnement
 Persona : Sophie, dirigeante fictive d'une PME de 12 personnes sans responsable sécurité. Besoin : comprendre les risques et décider avant de payer.
-Proposition : un espace de travail défensif, orienté action, qui relie diagnostic externe, sensibilisation, vérification fournisseur et réaction.
+Proposition : un espace de travail défensif, orienté action, qui relie diagnostic externe, suivi des risques, préparation réglementaire, analyse de contenus et vérification fournisseur, puis accompagnement en cas d’incident.
 ## Alternatives
 - Internet.nl : référence pour les contrôles Internet et messagerie (https://internet.nl/).
 - MonAideCyber : accompagnement au diagnostic (https://messervices.cyber.gouv.fr/).
