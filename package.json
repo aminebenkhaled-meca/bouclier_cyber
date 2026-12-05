@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.mjs",
     "test": "node --test",
-    "test:live": "node scripts/smoke-live.mjs"
+    "test:live": "node scripts/smoke-live.mjs",
+    "capture:demo": "node scripts/capture-demo.mjs"
   },
   "engines": {
     "node": ">=22"

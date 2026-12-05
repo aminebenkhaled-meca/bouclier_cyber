@@ -1,0 +1,54 @@
+Bouclier Cyber — relevé communiqué par l'équipe le 05/12/2026
+Commit de code : 87ad3584282e3457f44e73484460db1641767bc3
+Commande : npm test
+Extrait de la sortie PowerShell (chemins et identité locale retirés)
+
+> bouclier-cyber@3.1.0-rc.1 test
+> node --test
+
+✔ reject invalid SIREN, internal destinations and arbitrary URLs (52.2372ms)
+✔ public company adapter only returns selected fields (15.5388ms)
+✔ DNS adapter uses only fixed public resolver (2.7737ms)
+✔ DKIM selector and DS are explicitly queried (1.0717ms)
+✔ web and icon routes reject arbitrary targets (1.0374ms)
+✔ HTTPS redirects stay within the authorized domain family (0.8599ms)
+✔ reject cross-domain redirects even to other authorized hosts (0.4955ms)
+✔ icon service supplies explicit fallback when provider fails (0.5051ms)
+✔ unknown cannot yield a consolidated score (0.9993ms)
+✔ strict SPF remains provisional (0.2511ms)
+✔ failed network does not close an open risk (0.1653ms)
+✔ verified pass closes risk (0.1271ms)
+✔ assistant flags payment pressure without visiting URL (0.5037ms)
+✔ ReCyF objective catalogue is complete (0.0986ms)
+✔ 152 measures, unique IDs, all 20 objectives and two ambiguities (1.5176ms)
+✔ EI profile preserves ambiguous cases for review (0.331ms)
+✔ published strict SPF is not a new risk but remains outside consolidated score (0.7934ms)
+✔ missing direct DMARC is review, not confirmed absence of effective policy (0.4836ms)
+✔ unknown response keeps old risk stale instead of closing it (0.162ms)
+✔ change detection and correction of scoped public signal (0.1018ms)
+✔ unanswered is unknown, not zero readiness (1.4687ms)
+✔ one favorable answer cannot imply full preparation (0.5034ms)
+✔ complete negative questionnaire gives zero (0.1782ms)
+✔ risk matrix limits (0.2702ms)
+✔ financial calculation and conditional legal maxima (0.257ms)
+✔ message scores are deterministic; links alone are not malicious (1.0002ms)
+✔ AI disabled by default, unknown inputs denied (30.8775ms)
+✔ AI receives fixed category descriptions only (0.4647ms)
+✔ unknown is not a zero security score (2.0911ms)
+✔ strict published SPF and DMARC give scoped signal with coverage (0.5557ms)
+✔ duplicate SPF and partial DMARC cannot pass (0.226ms)
+✔ missing direct DMARC remains unknown (0.0929ms)
+✔ incident progress counts unique valid actions (0.7315ms)
+✔ NIS2 orientation is conditional (0.1886ms)
+✔ document hints only match themes (0.3819ms)
+✔ sample PDF xref offset is valid (0.2237ms)
+✔ V3 workbench renders its routes and tabs without network (30.2843ms)
+✔ guided V3.1 opens modern screens, analyzes message and restores workspace (16.7198ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 446.4718

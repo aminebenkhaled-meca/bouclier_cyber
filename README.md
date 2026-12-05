@@ -28,6 +28,18 @@ Détection : carte numérique et risques. Prévention : protections et contrôle
 
 Six étapes dans les écrans réels : diagnostic, préparation, assistant, contrôle de RIB, urgence et Passeport. Données fictives, règles réellement exécutées. Quitter restaure l'espace initial. Aucun paiement réel. Un diagnostic réseau autorisé est disponible séparément.
 
+## Validation et captures
+
+[![38 tests réussis sur 38 — recette locale](docs/validation.svg)](docs/VALIDATION.md)
+
+[Résultats et périmètre des tests](docs/VALIDATION.md) · [Sortie du terminal](docs/test-run-2026-12-05.txt)
+
+<!-- capture-gallery:start -->
+
+[Galerie de captures navigateur](docs/screenshots/README.md) — génération par `npm run capture:demo` après installation de Playwright. Les captures PNG ne sont publiées qu'après réussite des contrôles du parcours.
+
+<!-- capture-gallery:end -->
+
 ## Architecture
 
 ![Architecture](docs/architecture.svg)
