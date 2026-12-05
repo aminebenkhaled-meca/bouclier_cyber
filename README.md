@@ -36,7 +36,16 @@ Six étapes dans les écrans réels : diagnostic, préparation, assistant, contr
 
 <!-- capture-gallery:start -->
 
-[Galerie de captures navigateur](docs/screenshots/README.md) — génération par `npm run capture:demo` après installation de Playwright. Les captures PNG ne sont publiées qu'après réussite des contrôles du parcours.
+Captures de la recette navigateur V3.1.0-rc.1, scénario fictif, actions réellement exécutées.
+
+<table>
+<tr><td width="50%" valign="top"><b>Identité numérique et diagnostic</b><br><a href="docs/screenshots/01-diagnostic.png"><img src="docs/screenshots/01-diagnostic.png" alt="Identité numérique et diagnostic"></a></td><td width="50%" valign="top"><b>Preuve technique DMARC</b><br><a href="docs/screenshots/02-preuve-dmarc.png"><img src="docs/screenshots/02-preuve-dmarc.png" alt="Preuve technique DMARC"></a></td></tr>
+<tr><td width="50%" valign="top"><b>Préparation et conformité</b><br><a href="docs/screenshots/03-prevention.png"><img src="docs/screenshots/03-prevention.png" alt="Préparation et conformité"></a></td><td width="50%" valign="top"><b>Analyse de l'e-mail suspect</b><br><a href="docs/screenshots/04-assistant.png"><img src="docs/screenshots/04-assistant.png" alt="Analyse de l'e-mail suspect"></a></td></tr>
+<tr><td width="50%" valign="top"><b>Contrôle du RIB et suspension</b><br><a href="docs/screenshots/05-fraude-rib.png"><img src="docs/screenshots/05-fraude-rib.png" alt="Contrôle du RIB et suspension"></a></td><td width="50%" valign="top"><b>Checklist d'urgence</b><br><a href="docs/screenshots/06-urgence.png"><img src="docs/screenshots/06-urgence.png" alt="Checklist d'urgence"></a></td></tr>
+<tr><td width="50%" valign="top"><b>Passeport Cyber</b><br><a href="docs/screenshots/07-passeport.png"><img src="docs/screenshots/07-passeport.png" alt="Passeport Cyber"></a></td></tr>
+</table>
+
+[Galerie complète et provenance](docs/screenshots/README.md)
 
 <!-- capture-gallery:end -->
 

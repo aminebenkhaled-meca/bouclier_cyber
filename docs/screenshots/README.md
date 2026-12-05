@@ -1,5 +1,37 @@
-# Galerie de recette navigateur
+# Captures de recette — Bouclier 3.1.0-rc.1
 
-Les PNG V3.1 ne sont pas encore générés. Pour les produire, exécuter depuis la racine `npm install --no-save --package-lock=false playwright`, puis `npm run capture:demo`. Edge est utilisé si disponible ; sinon `npx playwright install chromium`.
+Captures PNG générées par Chromium à partir de la véritable interface. Scénario Meca Industrie fictif, règles réellement exécutées. Aucun scan réseau ni paiement.
 
-Le script ouvre la véritable application, exécute les étapes du scénario fictif et enregistre sept captures ainsi qu'un manifeste de provenance. Il met à jour la galerie et le README uniquement après les vérifications. Aucune capture ancienne ou fictivement reconstituée n'est présentée comme une recette V3.1.
+Commit : affb3e48263ef8be0febaade56f28fd196d8a053
+
+Date UTC : 2026-12-05T21:16:25.825Z
+
+## 1. Identité numérique et diagnostic
+
+![Identité numérique et diagnostic](01-diagnostic.png)
+
+## 2. Preuve technique DMARC
+
+![Preuve technique DMARC](02-preuve-dmarc.png)
+
+## 3. Préparation et conformité
+
+![Préparation et conformité](03-prevention.png)
+
+## 4. Analyse de l'e-mail suspect
+
+![Analyse de l'e-mail suspect](04-assistant.png)
+
+## 5. Contrôle du RIB et suspension
+
+![Contrôle du RIB et suspension](05-fraude-rib.png)
+
+## 6. Checklist d'urgence
+
+![Checklist d'urgence](06-urgence.png)
+
+## 7. Passeport Cyber
+
+![Passeport Cyber](07-passeport.png)
+
+[Manifeste](manifest.json)

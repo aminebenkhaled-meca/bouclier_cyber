@@ -1,0 +1,51 @@
+{
+  "version": "3.1.0-rc.1",
+  "commit": "affb3e48263ef8be0febaade56f28fd196d8a053",
+  "capturedAt": "2026-12-05T21:16:25.825Z",
+  "browser": "158.0.4370.45",
+  "viewport": "1600 × 1000",
+  "mode": "fictional-offline",
+  "checks": [
+    "6 guided stages",
+    "8 identity-map controls",
+    "DMARC dialog",
+    "questionnaire recalculation",
+    "message analysis",
+    "payment suspension",
+    "incident progress",
+    "passport",
+    "workspace restored",
+    "legacy Academy redirect",
+    "no uncaught page errors"
+  ],
+  "images": [
+    {
+      "filename": "01-diagnostic.png",
+      "label": "Identité numérique et diagnostic"
+    },
+    {
+      "filename": "02-preuve-dmarc.png",
+      "label": "Preuve technique DMARC"
+    },
+    {
+      "filename": "03-prevention.png",
+      "label": "Préparation et conformité"
+    },
+    {
+      "filename": "04-assistant.png",
+      "label": "Analyse de l'e-mail suspect"
+    },
+    {
+      "filename": "05-fraude-rib.png",
+      "label": "Contrôle du RIB et suspension"
+    },
+    {
+      "filename": "06-urgence.png",
+      "label": "Checklist d'urgence"
+    },
+    {
+      "filename": "07-passeport.png",
+      "label": "Passeport Cyber"
+    }
+  ]
+}
