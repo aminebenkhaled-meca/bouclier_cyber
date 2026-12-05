@@ -37,7 +37,7 @@ Six étapes dans les écrans réels : diagnostic, préparation, assistant, contr
 
 <!-- capture-gallery:start -->
 
-Captures de la recette navigateur V3.1.0-rc.1, scénario fictif, actions réellement exécutées. Elles datent d’avant le changement d’identité visuelle et peuvent encore montrer le nom Bouclier.
+Captures de la recette navigateur V3.1.0-rc.1, scénario fictif, actions réellement exécutées.
 
 <table>
 <tr><td width="50%" valign="top"><b>Identité numérique et diagnostic</b><br><a href="docs/screenshots/01-diagnostic.png"><img src="docs/screenshots/01-diagnostic.png" alt="Identité numérique et diagnostic"></a></td><td width="50%" valign="top"><b>Preuve technique DMARC</b><br><a href="docs/screenshots/02-preuve-dmarc.png"><img src="docs/screenshots/02-preuve-dmarc.png" alt="Preuve technique DMARC"></a></td></tr>

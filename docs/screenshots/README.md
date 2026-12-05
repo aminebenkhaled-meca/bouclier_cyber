@@ -1,10 +1,10 @@
-# Captures de recette — Bouclier 3.1.0-rc.1
+# Captures de recette — Cyberéo 3.1.0-rc.1
 
 Captures PNG générées par Chromium à partir de la véritable interface. Scénario Meca Industrie fictif, règles réellement exécutées. Aucun scan réseau ni paiement.
 
-Commit : f6764cb3700f36bea12f703d74298904e4e15c01
+Commit : 420d4d034121c15e118433f33ee93f6519f4f720
 
-Date UTC : 2026-12-05T21:55:42.182Z
+Date UTC : 2026-12-05T22:48:04.584Z
 
 ## 1. Identité numérique et diagnostic
 
