@@ -2,9 +2,9 @@
 
 Captures PNG générées par Chromium à partir de la véritable interface. Scénario Meca Industrie fictif, règles réellement exécutées. Aucun scan réseau ni paiement.
 
-Commit : affb3e48263ef8be0febaade56f28fd196d8a053
+Commit : f6764cb3700f36bea12f703d74298904e4e15c01
 
-Date UTC : 2026-12-05T21:16:25.825Z
+Date UTC : 2026-12-05T21:55:42.182Z
 
 ## 1. Identité numérique et diagnostic
 
