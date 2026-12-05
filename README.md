@@ -1,12 +1,13 @@
 <div align="center">
 
-<img src="public/shield.svg" width="82" alt="Bouclier Cyber">
-
-# Bouclier Cyber
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/cybereo-logo-dark.svg">
+  <img src="public/cybereo-logo-light.svg" width="320" alt="Cyberéo">
+</picture>
 
 **Le copilote cybersécurité des PME sans expert sécurité interne.**
 
-Détecter les risques. Prioriser les actions. Comprendre les preuves. Progresser.
+Diagnostic numérique sur données publiques, suivi des risques, préparation NIS2/RGPD et ReCyF, analyse de contenus suspects, aide à la réaction et Passeport Cyber.
 
 ![Version](https://img.shields.io/badge/V3.1-release_candidate-087f73)
 
@@ -14,7 +15,7 @@ Détecter les risques. Prioriser les actions. Comprendre les preuves. Progresser
 
 </div>
 
-La version publique peut différer de cette branche jusqu'au prochain déploiement.
+Cyberéo est le nouveau nom de Bouclier Cyber. L’adresse de déploiement et les identifiants internes sont conservés pour préserver les liens et les données locales. La version publique peut différer de cette branche jusqu’au prochain déploiement.
 
 ## Quatre piliers
 
@@ -36,7 +37,7 @@ Six étapes dans les écrans réels : diagnostic, préparation, assistant, contr
 
 <!-- capture-gallery:start -->
 
-Captures de la recette navigateur V3.1.0-rc.1, scénario fictif, actions réellement exécutées.
+Captures de la recette navigateur V3.1.0-rc.1, scénario fictif, actions réellement exécutées. Elles datent d’avant le changement d’identité visuelle et peuvent encore montrer le nom Bouclier.
 
 <table>
 <tr><td width="50%" valign="top"><b>Identité numérique et diagnostic</b><br><a href="docs/screenshots/01-diagnostic.png"><img src="docs/screenshots/01-diagnostic.png" alt="Identité numérique et diagnostic"></a></td><td width="50%" valign="top"><b>Preuve technique DMARC</b><br><a href="docs/screenshots/02-preuve-dmarc.png"><img src="docs/screenshots/02-preuve-dmarc.png" alt="Preuve technique DMARC"></a></td></tr>

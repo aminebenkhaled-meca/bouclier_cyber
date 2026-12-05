@@ -99,7 +99,7 @@ try{
  for(const image of images)await copyFile(join(temp,image.filename),join(dest,image.filename));
  const manifest={version,commit,capturedAt:new Date().toISOString(),browser:browser.version(),viewport:'1600 × 1000',mode:'fictional-offline',checks:['6 guided stages','8 identity-map controls','DMARC dialog','questionnaire recalculation','message analysis','payment suspension','incident progress','passport','workspace restored','legacy Academy redirect','no uncaught page errors'],images};
  await writeFile(join(dest,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
- const gallery='# Captures de recette — Bouclier '+version+'\n\nCaptures PNG générées par Chromium à partir de la véritable interface. Scénario Meca Industrie fictif, règles réellement exécutées. Aucun scan réseau ni paiement.\n\nCommit : '+commit+'\n\nDate UTC : '+manifest.capturedAt+'\n\n'+images.map((x,i)=>'## '+(i+1)+'. '+x.label+'\n\n!['+x.label+']('+x.filename+')').join('\n\n')+'\n\n[Manifeste](manifest.json)\n';
+ const gallery='# Captures de recette — Cyberéo '+version+'\n\nCaptures PNG générées par Chromium à partir de la véritable interface. Scénario Meca Industrie fictif, règles réellement exécutées. Aucun scan réseau ni paiement.\n\nCommit : '+commit+'\n\nDate UTC : '+manifest.capturedAt+'\n\n'+images.map((x,i)=>'## '+(i+1)+'. '+x.label+'\n\n!['+x.label+']('+x.filename+')').join('\n\n')+'\n\n[Manifeste](manifest.json)\n';
  await writeFile(join(dest,'README.md'),gallery);
  const readmePath=join(root,'README.md');
  const readme=await readFile(readmePath,'utf8');
