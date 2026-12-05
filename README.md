@@ -12,7 +12,7 @@ Comprendre son exposition. Former ses équipes. Vérifier avant de payer. Réagi
 ![Version](https://img.shields.io/badge/MVP-1.0%20RC-142b36)
 ![Cible](https://img.shields.io/badge/Cible-TPE%20%2F%20PME-2875cf)
 
-[Application](https://bouclier-cyber.pages.dev/) · [Architecture](docs/ARCHITECTURE.md) · [Business](docs/BUSINESS.md) · [Scénario](docs/DEMO.md) · [Sources](docs/SOURCES.md)
+[Application](https://bouclier-cyber.pages.dev/) · **[Démo interactive guidée](https://bouclier-cyber.pages.dev/#demo-guide)** · [Architecture](docs/ARCHITECTURE.md) · [Business](docs/BUSINESS.md) · [Scénario](docs/DEMO.md) · [Sources](docs/SOURCES.md)
 
 </div>
 
@@ -38,6 +38,10 @@ Le **Passeport Cyber** relie les constats, les mesures internes déclarées et l
 ## Une journée dans une PME
 
 Sophie, dirigeante fictive d'une PME de mécanique de 12 personnes, veut protéger son entreprise sans recruter de RSSI. Elle découvre son exposition grâce à son SIREN et son domaine, sensibilise son équipe à la fraude, puis contrôle une facture de 24 850 € dont les coordonnées bancaires ont changé. Si un paiement est déjà parti, le centre d'urgence lui indique les premières démarches.
+
+[![Démarrer la démonstration guidée](https://img.shields.io/badge/DÉMO_INTERACTIVE-6_étapes_·_sans_compte-087f73?style=for-the-badge)](https://bouclier-cyber.pages.dev/#demo-guide)
+
+Le mode guidé utilise la véritable interface et le moteur de règles, avec une PME et des coordonnées bancaires fictives. Un diagnostic réseau réel est disponible séparément. Aucun virement n'est exécuté.
 
 ![Séquence de bout en bout](docs/sequence.svg)
 

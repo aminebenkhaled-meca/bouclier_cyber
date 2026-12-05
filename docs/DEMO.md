@@ -1,4 +1,8 @@
 # Scénario de A à Z — jury
+
+## Démonstration interactive
+[Ouvrir le mode guidé](https://bouclier-cyber.pages.dev/#demo-guide). Six étapes dans l'interface : diagnostic simulé, quiz, facture habituelle, facture modifiée, incident fictif, Passeport Cyber. Les règles de paiement sont exécutées réellement ; les données sont fictives. Le diagnostic réseau réel reste un parcours séparé.
+
 ## Battle (3 min)
 0:00–1:00 : Sophie reçoit une facture modifiée, n'a pas d'expert cyber. Présenter les quatre piliers.
 1:00–1:30 : diagnostic réel EuraTechnologies, SIREN 538862277 et domaine confirmé euratechnologies.com, ou Codiva (domaine confirmé). Vérifier que le mode est ANALYSE RÉELLE. Montrer compteurs et source DNS.
