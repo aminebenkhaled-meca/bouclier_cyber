@@ -164,3 +164,7 @@ npx wrangler pages deploy public --project-name=bouclier-cyber --branch=main
 **Vibe Check · Vibe Coding Arena II · Arena 3 — Shield the Business**
 
 </div>
+
+### Carte d’identité numérique
+
+La vue d’ensemble et la page Identité numérique affichent les huit contrôles principaux autour de l’entreprise. Les six contrôles complémentaires sont accessibles dans les détails. Chaque nœud ouvre la signification, le résultat et la preuve technique. Les couleurs décrivent des signaux observés, pas une certification.

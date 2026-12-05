@@ -10,8 +10,18 @@ test('V3 workbench renders its routes and tabs without network',async()=>{
  await import('../public/app.js');
  const content=()=>nodes.get('#content').innerHTML;
  assert.match(content(),/Évaluation à commencer/);
+ assert.match(content(),/v3-id-map/);
+ for(const k of ['ns','mx','spf','dmarc','https','dnssec','hsts','csp'])assert.match(content(),new RegExp('data-control="'+k+'"'));
+ assert.match(content(),/v3-id-center/);
+ assert.match(nodes.get('#nav').innerHTML,/Identité numérique/);
  assert.match(nodes.get('#nav').innerHTML,/Centre d’urgence/);
  for(const [route,pattern] of [['identity',/Services numériques identifiés/],['prevention',/Lancer le diagnostic/],['risks',/Registre/],['compliance',/Ce qui concerne votre PME/],['assistant',/Analyser maintenant/],['emergency',/PREMIÈRE ACTION/],['passport',/Résumé dirigeant/],['resources',/Sources officielles/]]){location.hash='#'+route;listeners.hashchange();assert.match(content(),pattern,route);}
+ location.hash='#identity';listeners.hashchange();
+ assert.match(content(),/6 autres contrôles/);
+ for(const k of ['dkim','a','caa','headers','mta','tlsrpt'])assert.match(content(),new RegExp('data-control="'+k+'"'));
+ const mapNode={dataset:{control:'dmarc'}};
+ for(const fn of events.click||[])await fn({target:{closest:s=>s==='button'?mapNode:null}});
+ assert.match(nodes.get('#detail').innerHTML,/preuve et documentation/);
  async function tab(route,key,value,pattern){location.hash='#'+route;listeners.hashchange();const b={dataset:{v3tab:key,value}};for(const fn of events.click||[])await fn({target:{closest:s=>s==='button'?b:null}});assert.match(content(),pattern,route+'/'+value);}
  await tab('compliance','compliance','practice',/Mes protections essentielles/);
  await tab('compliance','compliance','finance',/Impact financier|coût pour votre PME/);
