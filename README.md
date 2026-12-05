@@ -1,40 +1,38 @@
-# Bouclier — Cyber Workspace
+# Bouclier Cyber
+**Un expert cyber, sans équipe cyber.** — Vibe Check · Vibe Coding Arena II · Arena 3 / Shield the Business
 
-Vibe Check · Vibe Coding Arena II · Arena 3 / Shield the Business.
+[Application publique](https://bouclier-cyber.pages.dev/) · [Architecture](docs/ARCHITECTURE.md) · [Business & positionnement](docs/BUSINESS.md) · [Démo et recette](docs/DEMO.md) · [Sources](docs/SOURCES.md)
 
-Prototype indépendant de cybersécurité défensive pour TPE/PME. Quatre piliers : prévention, sensibilisation, détection et réaction. Inspiré du NIST CSF 2.0, sans certification ni prétention de couverture complète.
+## Le problème
+Une petite structure sans RSSI doit gérer son exposition Internet, les changements de RIB et les incidents avec peu de moyens. Bouclier rassemble les preuves, les explique en français courant et propose le prochain geste.
 
-## Démarrer en local
+## Quatre piliers
+| Prévenir | Sensibiliser | Détecter | Réagir |
+|---|---|---|---|
+| SIREN, domaine, DNS, HTTP, carte numérique | Microformations | Factures, IBAN, référentiel fournisseur | Checklist, preuves, assistance 17Cyber |
 
-Node.js 22+ ; aucune dépendance npm externe pour cette première version.
-
-```sh
-npm start
+## Architecture
+```mermaid
+flowchart TD
+ U[Dirigeant ou jury] --> UI[Interface web responsive]
+ UI --> ID[Identité et diagnostic]
+ UI --> F[Fraud Guard local]
+ UI --> A[Academy]
+ UI --> R[Centre urgence]
+ ID --> API[Cloudflare Pages Functions]
+ API --> GOV[API Recherche entreprises]
+ API --> DNS[Google DNS DoH]
+ API --> WEB[HEAD HTTP HTTPS - périmètre fixe]
+ API --> ICON[Favicons - liste fixe]
+ F --> PDF[PDF.js - lecture navigateur]
+ F --> REG[Référentiel fictif / RIB manuel]
+ ID --> E[Preuves et actions]
+ E --> P[Passeport Cyber]
+ F --> R
+ R --> CY[17Cyber - lien officiel]
 ```
-
-Ouvrir http://localhost:3000. Le laboratoire Codiva est disponible sans Internet ni clé. Pour une analyse réelle, le serveur doit pouvoir joindre les API publiques. Le serveur local n'est pas destiné à une exposition directe sur Internet.
-
-```sh
-npm test
-```
-
-## Déploiement envisagé
-
-Cloudflare Pages : connecter le dépôt GitHub, aucun build nécessaire, répertoire de sortie `public`, Pages Functions dans `functions/`. Ou utiliser Wrangler : `npx wrangler pages deploy public --project-name bouclier-cyber`. Vérifier que les Functions sont incluses et tester `/api/company` et `/api/diagnostic` après déploiement. Configurer les quotas avant ouverture publique. Le déploiement n'a pas été effectué ni testé ici. Utiliser l'URL de production vérifiée pour le QR code. En interne, utiliser Node derrière un reverse proxy HTTPS, avec contrôle d'accès et quotas.
-
-## Démonstration
-
-- Codiva Cyber Lab : données simulées, aucune modification du DNS de production.
-- EuraTechnologies : fiche issue du JSON communiqué par l'équipe et résultats DNS communiqués, non actualisés. Aucune donnée personnelle de dirigeants stockée.
-- Carte interactive : sélectionner les nœuds pour voir les preuves.
-- Fraud Guard : charger le cas fictif, analyser, puis « J’ai déjà payé » pour transférer le contexte au centre d'urgence.
-- Academy : trois quiz ; plan d'action et passeport imprimable/export JSON.
-- Mode réel : requêtes SIREN et DNS côté serveur uniquement, vers deux hôtes fixes. Pas de connexion directe à la cible.
-
-## Limites / avant publication
-
-Cette version ne réalise pas de vérification HTTPS/TLS/HTTP réelle, de validation complète SPF/DMARC (héritage compris), de vérification DKIM, de lecture PDF/EML ou d'analyse IA. Ces résultats sont non vérifiés en mode réel. IBAN : contrôle MOD97 et longueurs pour un ensemble limité de pays. Comparaison exacte des domaines, pas de détection avancée des homographes. Pas de surveillance continue ni de verdict juridique NIS2. Les données restent en mémoire de session ; aucun stockage permanent. Le score est expérimental et ne s'affiche pas si la couverture pondérée est inférieure à 50 %.
-
-17Cyber : inscription effectuée selon l'équipe, lien officiel opérationnel dans l'interface, widget à intégrer après réception du code. Les marques institutionnelles sont représentées par des monogrammes neutres ; aucun partenariat revendiqué.
-
-Avant ouverture publique : rate limiting distribué/WAF, tests des API réelles, politique de confidentialité, vérification du widget, recette mobile et navigateur, analyse CybeDefend, QR code. Voir docs/ROADMAP.md.
+## Exécution
+Node.js 22+ : `npm start` puis http://localhost:3000 ; `npm test` pour la recette automatisée.
+Cloudflare Pages : branche main, dossier public, aucune commande de build. Depuis la racine : `npx wrangler pages deploy public --project-name=bouclier-cyber --branch=main`.
+## Transparence
+Identité légale obtenue via le registre public en direct, domaine confirmé par utilisateur : aucune preuve automatique de propriété. Les trois fournisseurs de démonstration sont fictifs, les IBAN sont des exemples de test mathématique et ne doivent jamais servir à un paiement. Aucun historique bancaire national n'est accessible. Les documents restent dans le navigateur. Les favicons identifient les sources, sans partenariat ni certification. Les contrôles DNS et HTTP ne constituent pas un pentest. DKIM nécessite un sélecteur. Les dates de certificat, l'héritage DMARC complet, la validation récursive SPF, le widget 17Cyber et les quotas distribués restent à finaliser.
