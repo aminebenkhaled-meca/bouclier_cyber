@@ -9,3 +9,5 @@
 .source .service-mark{box-sizing:border-box;display:grid;place-items:center;flex:0 0 42px;width:42px;min-width:42px;max-width:42px;height:42px;overflow:hidden;background:var(--bg);border-radius:9px;padding:4px}
 .source .service-mark img{display:block;width:34px;height:34px;max-width:100%;max-height:100%;object-fit:contain;object-position:center;background:#fff;border-radius:6px}
 .source .service-mark-fallback{font-size:10px;line-height:1;text-align:center;letter-spacing:0}
+
+.recyf-objective{border-top:1px solid var(--line);padding:13px 0}.recyf-objective summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.measure-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:12px 0}.measure-tools{display:grid;gap:5px;max-width:230px}.evidence-link{color:var(--accent);cursor:pointer;font-size:12px;margin:0}.risk-item h3{margin:4px 0 8px}.risk-item details{margin:12px 0}.risk-item p{margin:6px 0}@media(max-width:650px){.measure-row{display:block}.measure-tools{margin-top:8px;max-width:none}}
