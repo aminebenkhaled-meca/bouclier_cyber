@@ -21,7 +21,17 @@ export function readiness(answers={}){
  const group=items=>{const total=items.reduce((s,q)=>s+q[6],0),known=items.filter(q=>Object.hasOwn(values,answers[q[0]])),w=known.reduce((s,q)=>s+q[6],0),p=known.reduce((s,q)=>s+q[6]*values[answers[q[0]]],0);return {total:items.length,answered:known.length,coverage:Math.round(w/total*100),score:w?Math.round(p/w*100):null,lower:Math.round(p/total*100),upper:Math.round((p+total-w)/total*100),gaps:known.filter(q=>answers[q[0]]!=='yes').length}};
  return {...group(QUESTIONS),groups:Object.fromEntries(['Gouvernance','Protection','Défense','Résilience'].map(g=>[g,group(QUESTIONS.filter(q=>q[1]===g))]))};
 }
-export function riskNumber(impact,likelihood){if(![impact,likelihood].every(x=>Number.isInteger(x)&&x>=1&&x<=5))return null;const n=impact*likelihood;return {impact,likelihood,score:n,level:n>=20?'Critique':n>=12?'Élevé':n>=6?'Modéré':'Faible'}}
+function riskLevel(n){
+ if(n>=20){return 'Critique';}
+ if(n>=12){return 'Élevé';}
+ if(n>=6){return 'Modéré';}
+ return 'Faible';
+}
+export function riskNumber(impact,likelihood){
+ if(![impact,likelihood].every(x=>Number.isInteger(x)&&x>=1&&x<=5)){return null;}
+ const n=impact*likelihood;
+ return {impact,likelihood,score:n,level:riskLevel(n)};
+}
 // Values are initial analyst hypotheses, not measured attack probabilities.
 export function technicalRisk(f){const impact=({spf:4,dmarc:4,dkim:4,https:4,dnssec:3,hsts:2,csp:3,headers:2,caa:2,mta:2,tlsrpt:1})[f.key]||2;const likelihood=f.provisional?2:3;return riskNumber(impact,likelihood)}
 export function financial({daily,days,response,loss,turnover,nis,personal}){
@@ -29,7 +39,10 @@ export function financial({daily,days,response,loss,turnover,nis,personal}){
  const a=[daily,days,response,loss].map(num);const valid=n=>Number.isFinite(n)&&n>=0&&n<=1e12;
  const ca=num(turnover);const known=valid(ca);
  const max=(base,rate)=>known?Math.max(base,ca*rate):null;
- return {operational:a.every(valid)?a[0]*a[1]+a[2]+a[3]:null,nis:nis==='EI'?max(7e6,.014):nis==='EE'?max(10e6,.02):null,gdprSecurity:personal==='yes'?max(10e6,.02):null,gdprOther:personal==='yes'?max(20e6,.04):null};
+ let nisMaximum=null;
+ if(nis==='EI'){nisMaximum=max(7e6,.014);}
+ if(nis==='EE'){nisMaximum=max(10e6,.02);}
+ return {operational:a.every(valid)?a[0]*a[1]+a[2]+a[3]:null,nis:nisMaximum,gdprSecurity:personal==='yes'?max(10e6,.02):null,gdprOther:personal==='yes'?max(20e6,.04):null};
 }
 export const SIGNALS={
  urgency:{label:'Pression temporelle',reason:'La précipitation peut empêcher une vérification indépendante.',weight:2,action:'Suspendre la décision urgente ; vérifier via un canal connu.'},
@@ -38,4 +51,27 @@ export const SIGNALS={
  link:{label:'Lien présent',reason:'Le texte seul ne permet pas de confirmer la réputation de la destination.',weight:0,action:'Ne pas ouvrir le lien ; vérifier la destination auprès de la source habituelle.'},
  mismatch:{label:'Domaine Reply-To différent du From',reason:'Une adresse de réponse différente peut rediriger la conversation ; il existe aussi des usages légitimes.',weight:3,action:'Vérifier l’adresse réelle et appeler l’expéditeur via un contact connu.'}
 };
-export function inspectMessage(text){text=String(text||'').slice(0,20000);const ids=[];if(/urgent|immédiat|aujourd.hui|dernière chance|sans délai/i.test(text))ids.push('urgency');if(/nouveau\s+(rib|compte)|chang\w*\s+(de\s+)?(rib|banque|coordonnées bancaires)/i.test(text))ids.push('bank');if(/mot de passe|code de vérification|code sms|code otp/i.test(text))ids.push('secret');if(/https?:\/\/[^\s]+/i.test(text))ids.push('link');const from=text.match(/^(?:from|expéditeur):[^\r\n]*?@([a-z0-9.-]+\.[a-z]{2,})/im)?.[1]?.toLowerCase(),reply=text.match(/^reply-to:[^\r\n]*?@([a-z0-9.-]+\.[a-z]{2,})/im)?.[1]?.toLowerCase();if(from&&reply&&from!==reply)ids.push('mismatch');const n=ids.reduce((s,k)=>s+SIGNALS[k].weight,0);return {ids,score:n,max:13,level:n>=7?'Vérification urgente':n>=3?'Vigilance renforcée':n?'Vigilance':'Aucun signal simple pondéré',signals:ids.map(k=>SIGNALS[k]),actions:[...new Set(ids.map(k=>SIGNALS[k].action)), 'En cas d’incident avéré, conserver les preuves et contacter 17Cyber.']}}
+const MESSAGE_RULES=[
+ ['urgency',/urgent|immédiat|aujourd.hui|dernière chance|sans délai/i],
+ ['bank',/nouveau\s+(rib|compte)|chang\w*\s+(de\s+)?(rib|banque|coordonnées bancaires)/i],
+ ['secret',/mot de passe|code de vérification|code sms|code otp/i],
+ ['link',/https?:\/\/[^\s]+/i]
+];
+function messageLevel(n){
+ if(n>=7){return 'Vérification urgente';}
+ if(n>=3){return 'Vigilance renforcée';}
+ if(n){return 'Vigilance';}
+ return 'Aucun signal simple pondéré';
+}
+function hasDifferentReplyDomain(t){
+ const from=/^(?:from|expéditeur):[^\r\n]*?@([a-z0-9.-]+\.[a-z]{2,})/im.exec(t)?.[1]?.toLowerCase();
+ const reply=/^reply-to:[^\r\n]*?@([a-z0-9.-]+\.[a-z]{2,})/im.exec(t)?.[1]?.toLowerCase();
+ return Boolean(from&&reply&&from!==reply);
+}
+export function inspectMessage(text){
+ const t=String(text||'').slice(0,20000);
+ const ids=MESSAGE_RULES.filter(([,re])=>re.test(t)).map(([key])=>key);
+ if(hasDifferentReplyDomain(t)){ids.push('mismatch');}
+ const n=ids.reduce((s,k)=>s+SIGNALS[k].weight,0);
+ return {ids,score:n,max:13,level:messageLevel(n),signals:ids.map(k=>SIGNALS[k]),actions:[...new Set(ids.map(k=>SIGNALS[k].action)), 'En cas d’incident avéré, conserver les preuves et contacter 17Cyber.']};
+}

@@ -7,7 +7,8 @@
     "start": "node server.mjs",
     "test": "node --test",
     "test:live": "node scripts/smoke-live.mjs",
-    "capture:demo": "node scripts/capture-demo.mjs"
+    "capture:demo": "node scripts/capture-demo.mjs",
+    "test:coverage": "node --experimental-test-coverage --test"
   },
   "engines": {
     "node": ">=22"

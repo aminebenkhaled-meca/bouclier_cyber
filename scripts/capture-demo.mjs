@@ -19,7 +19,7 @@ const startMark='<!-- capture-gallery:start -->',endMark='<!-- capture-gallery:e
 try{
  let chromium;
  try{({chromium}=await import('playwright'))}catch{
-  throw Error('Installez Playwright : npm install --no-save --package-lock=false playwright');
+  throw new Error('Installez Playwright : npm install --no-save --package-lock=false playwright');
  }
  const version=JSON.parse(await readFile(resolve(root,'package.json'),'utf8')).version;
  const commit=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
@@ -30,7 +30,7 @@ try{
  server=spawn(process.execPath,['server.mjs'],{cwd:root,env:{...process.env,PORT:String(port)},stdio:'ignore',windowsHide:true});
  let ready=false;
  for(let i=0;i<60;i++){
-  if(server.exitCode!==null)throw Error('Le serveur local a quitté prématurément.');
+  if(server.exitCode!==null)throw new Error('Le serveur local a quitté prématurément.');
   try{const response=await fetch(origin,{signal:AbortSignal.timeout(1000)});if(response.ok){ready=true;break}}catch{}
   await delay(100);
  }

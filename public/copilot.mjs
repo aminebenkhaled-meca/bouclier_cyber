@@ -1,10 +1,54 @@
 // Bouclier v2: deterministic, conservative evaluation of public observations.
 export const MODEL_VERSION='external-2.0';
 export const WEIGHTS={spf:20,dmarc:30,dkim:10,dnssec:5,https:15,hsts:5,csp:5,headers:10};
-export function score(checks){let total=0,known=0,points=0;for(const [key,w] of Object.entries(WEIGHTS)){total+=w;const c=checks.find(x=>x.key===key);if(!c||!['pass','bad','warn'].includes(c.status)||c.provisional)continue;known+=w;points+=w*(c.status==='pass'?1:0)}return {version:MODEL_VERSION,coverage:Math.round(known/total*100),observed:known?Math.round(points/known*100):null,score:known/total>=.8?Math.round(points/known*100):null,lower:Math.round(points/total*100),upper:Math.round((points+total-known)/total*100)}}
-export function normalize(checks){return checks.map(c=>{let provisional=false;const raw=String(c.raw||'');if(c.key==='spf'&&c.status==='warn'&&!/Aucun SPF publié|\s\+all(?:\s|$)/i.test(raw))provisional=true;if(c.key==='dmarc'&&c.status==='warn'&&!/\bp\s*=\s*none\b/i.test(raw))provisional=true;if(c.key==='dmarc'&&c.status==='info'&&/Aucun DMARC direct/i.test(raw))return {...c,status:'warn',provisional:true};if(c.key==='dkim'||c.key==='dnssec'||c.key==='https'||c.key==='csp'||c.key==='headers')provisional=true;return {...c,provisional}})}
-export function reconcile(previous,checks,at){const next={...previous};for(const c of checks){const old=next[c.key];if(c.status==='bad'||c.status==='warn'){next[c.key]={key:c.key,status:old&&old.status!=='resolved'?old.status:'open',first:old?.first||at,last:at,raw:c.raw,provisional:!!c.provisional,severity:c.provisional?'modérée':(['spf','dmarc'].includes(c.key)?'élevée':'modérée')};if(old?.status==='declared')next[c.key].status='open'}else if(old&&c.status==='pass'&&!c.provisional){next[c.key]={...old,status:'resolved',last:at,raw:c.raw}}}return next}
-export function analyzeText(value){const text=String(value||'');const flags=[];if(/urgent|immédiat|aujourd.hui|dernière chance/i.test(text))flags.push('Pression temporelle');if(/nouveau\s+(rib|compte)|chang\w*\s+(de\s+)?(rib|banque|coordonnées bancaires)/i.test(text))flags.push('Modification bancaire annoncée');if(/mot de passe|code de vérification|code sms/i.test(text))flags.push('Mention de données d’authentification');if(/https?:\/\/[^\s]+/i.test(text))flags.push('Lien présent : destination non visitée et réputation non vérifiée');return {flags,level:flags.length?'Vérification nécessaire':'Aucun signal simple détecté — sécurité non établie',actions:['Ne pas cliquer ni payer avant vérification indépendante.','Contacter l’expéditeur via un canal déjà connu.','Conserver les preuves ; contacter 17Cyber si un incident est confirmé.']}}
+const SCORED_STATUS=new Set(['pass','bad','warn']);
+const MAIL_RISK_KEYS=new Set(['spf','dmarc']);
+const PROVISIONAL_KEYS=new Set(['dkim','dnssec','https','csp','headers']);
+const OBSERVED_WEB_KEYS=new Set(['hsts','headers','csp']);
+function isWarning(c){return c.status==='bad'||c.status==='warn';}
+export function score(checks){
+ let total=0,known=0,points=0;
+ for(const [key,w] of Object.entries(WEIGHTS)){
+  total+=w;
+  const c=checks.find(x=>x.key===key);
+  if(!c||!SCORED_STATUS.has(c.status)||c.provisional){continue;}
+  known+=w;
+  if(c.status==='pass'){points+=w;}
+ }
+ return {version:MODEL_VERSION,coverage:Math.round(known/total*100),observed:known?Math.round(points/known*100):null,score:known/total>=.8?Math.round(points/known*100):null,lower:Math.round(points/total*100),upper:Math.round((points+total-known)/total*100)};
+}
+function normalizeCheck(c){
+ const raw=String(c.raw||'');
+ if(c.key==='dmarc'&&c.status==='info'&&/Aucun DMARC direct/i.test(raw)){return {...c,status:'warn',provisional:true};}
+ const spfReview=c.key==='spf'&&c.status==='warn'&&!/Aucun SPF publié|\s\+all(?:\s|$)/i.test(raw);
+ const dmarcReview=c.key==='dmarc'&&c.status==='warn'&&!/\bp\s*=\s*none\b/i.test(raw);
+ return {...c,provisional:PROVISIONAL_KEYS.has(c.key)||spfReview||dmarcReview};
+}
+export function normalize(checks){return checks.map(normalizeCheck);}
+function legacyOpenRisk(old,c,at){
+ let status='open',severity='modérée';
+ if(old&&old.status!=='resolved'&&old.status!=='declared'){status=old.status;}
+ if(!c.provisional&&MAIL_RISK_KEYS.has(c.key)){severity='élevée';}
+ return {key:c.key,status,first:old?.first||at,last:at,raw:c.raw,provisional:!!c.provisional,severity};
+}
+export function reconcile(previous,checks,at){
+ const next={...previous};
+ for(const c of checks){
+  const old=next[c.key];
+  if(isWarning(c)){next[c.key]=legacyOpenRisk(old,c,at);}
+  else if(old&&c.status==='pass'&&!c.provisional){next[c.key]={...old,status:'resolved',last:at,raw:c.raw};}
+ }
+ return next;
+}
+export function analyzeText(value){
+ const t=String(value||'');
+ const flags=[];
+ if(/urgent|immédiat|aujourd.hui|dernière chance/i.test(t)){flags.push('Pression temporelle');}
+ if(/nouveau\s+(rib|compte)|chang\w*\s+(de\s+)?(rib|banque|coordonnées bancaires)/i.test(t)){flags.push('Modification bancaire annoncée');}
+ if(/mot de passe|code de vérification|code sms/i.test(t)){flags.push('Mention de données d’authentification');}
+ if(/https?:\/\/[^\s]+/i.test(t)){flags.push('Lien présent : destination non visitée et réputation non vérifiée');}
+ return {flags,level:flags.length?'Vérification nécessaire':'Aucun signal simple détecté — sécurité non établie',actions:['Ne pas cliquer ni payer avant vérification indépendante.','Contacter l’expéditeur via un canal déjà connu.','Conserver les preuves ; contacter 17Cyber si un incident est confirmé.']};
+}
 
 export const RECYF=[[1,"Recensement des systèmes d’information",7,"Gouvernance"],[2,"Cadre de gouvernance de la sécurité numérique",8,"Gouvernance"],[3,"Maîtrise de l’écosystème",11,"Gouvernance"],[4,"Sécurité numérique et ressources humaines",12,"Gouvernance"],[5,"Maîtrise des systèmes d’information",13,"Protection"],[6,"Maîtrise des accès physiques",15,"Protection"],[7,"Sécurisation de l’architecture des SI",16,"Protection"],[8,"Sécurisation des accès distants",18,"Protection"],[9,"Protection contre les codes malveillants",19,"Protection"],[10,"Gestion des identités et des accès",20,"Protection"],[11,"Maîtrise de l’administration",22,"Protection"],[12,"Identification et réaction aux incidents",24,"Défense"],[13,"Continuité et reprise d’activité",26,"Résilience"],[14,"Réaction aux crises d’origine cyber",27,"Résilience"],[15,"Exercices, tests et entraînements",29,"Résilience"],[16,"Approche par les risques",30,"Gouvernance"],[17,"Audit de la sécurité des SI",32,"Gouvernance"],[18,"Sécurisation de la configuration",34,"Protection"],[19,"Administration depuis des ressources dédiées",35,"Protection"],[20,"Supervision de la sécurité",37,"Défense"]];
 
@@ -14,33 +58,64 @@ export const OBJECTIVE_GUIDANCE=["Lister les activités et systèmes associés",
 export function measureScope(profile){return MEASURES.filter(m=>profile==='EI'?m.ei||m.ambiguous:true)}
 export function progressOf(profile,states={}){const list=measureScope(profile);return {total:list.length,answered:list.filter(m=>['yes','no','partial'].includes(states[m.id])).length,implemented:list.filter(m=>states[m.id]==='yes'&&!m.ambiguous).length,gaps:list.filter(m=>states[m.id]==='no'||states[m.id]==='partial').length,ambiguous:list.filter(m=>m.ambiguous).length}}
 
+const favorable=()=>({state:'favorable'});
+const unresolved=()=>({state:'unknown'});
+const finding=(state,severity,confidence,priority)=>({state,severity,confidence,priority});
+function spfFinding(c,raw){
+ if(/Aucun SPF publié/i.test(raw)||c.status==='bad'){return finding('risk','élevée','Observation directe',1);}
+ if(/(?:^|\s)-all(?:\s|"|$)/i.test(raw)){return favorable();}
+ if(c.status==='warn'){return finding('review','modérée','Limitée — SPF récursif non vérifié',2);}
+ return null;
+}
+function dmarcFinding(c,raw){
+ if(c.status==='bad'||/\bp\s*=\s*none\b/i.test(raw)){return finding('risk','élevée','Politique directe observée',1);}
+ if(/\bp\s*=\s*(reject|quarantine)\b/i.test(raw)){return favorable();}
+ if(/Aucun DMARC direct/i.test(raw)){return finding('review','élevée','Limitée — héritage non vérifié',1);}
+ return null;
+}
+function webFinding(c,raw){
+ if(isWarning(c)){return finding('review','faible','En-têtes de la réponse observée',3);}
+ if(c.status==='pass'||(c.key==='csp'&&c.status==='info'&&!/absent/i.test(raw))){return favorable();}
+ return null;
+}
+function specificFinding(c,raw){
+ if(c.key==='spf'){return spfFinding(c,raw);}
+ if(c.key==='dmarc'){return dmarcFinding(c,raw);}
+ if(OBSERVED_WEB_KEYS.has(c.key)){return webFinding(c,raw);}
+ return null;
+}
 export function findingSignal(c){
- const raw=String(c.raw||'');
- if(c.status==='unknown')return {state:'unknown'};
- if(c.key==='spf'){
-  if(/Aucun SPF publié/i.test(raw)||c.status==='bad')return {state:'risk',severity:'élevée',confidence:'Observation directe',priority:1};
-  if(/(?:^|\s)-all(?:\s|"|$)/i.test(raw))return {state:'favorable'};
-  if(c.status==='warn')return {state:'review',severity:'modérée',confidence:'Limitée — SPF récursif non vérifié',priority:2};
- }
- if(c.key==='dmarc'){
-  if(c.status==='bad'||/\bp\s*=\s*none\b/i.test(raw))return {state:'risk',severity:'élevée',confidence:'Politique directe observée',priority:1};
-  if(/\bp\s*=\s*(reject|quarantine)\b/i.test(raw))return {state:'favorable'};
-  if(/Aucun DMARC direct/i.test(raw))return {state:'review',severity:'élevée',confidence:'Limitée — héritage non vérifié',priority:1};
- }
- if(c.key==='hsts'||c.key==='headers'||c.key==='csp'){
-  if(c.status==='warn'||c.status==='bad')return {state:'review',severity:'faible',confidence:'En-têtes de la réponse observée',priority:3};
-  if(c.status==='pass'||(c.key==='csp'&&c.status==='info'&&!/absent/i.test(raw)))return {state:'favorable'};
- }
- if(c.status==='pass'&&!c.provisional)return {state:'favorable'};
- if(c.status==='bad'||c.status==='warn')return {state:'review',severity:'modérée',confidence:'Validation complémentaire nécessaire',priority:2};
- return {state:'unknown'};
+ if(c.status==='unknown'){return unresolved();}
+ const specific=specificFinding(c,String(c.raw||''));
+ if(specific){return specific;}
+ if(c.status==='pass'&&!c.provisional){return favorable();}
+ if(isWarning(c)){return finding('review','modérée','Validation complémentaire nécessaire',2);}
+ return unresolved();
+}
+function riskChange(old,changed){
+ if(!old){return 'new';}
+ if(old.status==='resolved'){return 'reopened';}
+ return changed?'changed':'unchanged';
+}
+function riskStatus(old,changed){
+ if(!old||old.status==='resolved'||(old.status==='declared'&&changed)){return 'open';}
+ return old.status;
+}
+function openRisk(old,c,f,at){
+ const changed=!old||old.status==='resolved'||old.raw!==c.raw;
+ return {...old,key:c.key,status:riskStatus(old,changed),first:old?.first||at,last:at,raw:c.raw,provisional:f.state==='review',severity:f.severity,confidence:f.confidence,priority:f.priority,change:riskChange(old,changed),stale:false};
+}
+function updateRisk(old,c,f,at){
+ if(f.state==='risk'||f.state==='review'){return openRisk(old,c,f,at);}
+ if(!old){return undefined;}
+ if(f.state==='favorable'){return {...old,last:at,raw:c.raw,status:'resolved',change:old.status==='resolved'?'unchanged':'resolved',stale:false};}
+ return {...old,stale:true,change:'unverified'};
 }
 export function riskRegister(previous,checks,at){
  const out={...previous};
- for(const c of checks){const f=findingSignal(c),old=out[c.key];
-  if(f.state==='risk'||f.state==='review'){const changed=!old||old.status==='resolved'||old.raw!==c.raw;out[c.key]={...old,key:c.key,status:!old||old.status==='resolved'?'open':old.status==='declared'&&changed?'open':old.status,first:old?.first||at,last:at,raw:c.raw,provisional:f.state==='review',severity:f.severity,confidence:f.confidence,priority:f.priority,change:!old?'new':old.status==='resolved'?'reopened':changed?'changed':'unchanged',stale:false};}
-  else if(old&&f.state==='favorable'){out[c.key]={...old,last:at,raw:c.raw,status:'resolved',change:old.status==='resolved'?'unchanged':'resolved',stale:false};}
-  else if(old){out[c.key]={...old,stale:true,change:'unverified'};}
+ for(const c of checks){
+  const next=updateRisk(out[c.key],c,findingSignal(c),at);
+  if(next){out[c.key]=next;}
  }
  return out;
 }
