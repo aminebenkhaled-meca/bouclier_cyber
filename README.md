@@ -1,3 +1,31 @@
+# Bouclier Cyber — V3 RC
+
+**Le copilote cybersécurité des TPE et PME sans RSSI.** Détecter, prioriser, expliquer et guider.
+
+[Application publique](https://bouclier-cyber.pages.dev/) (version effectivement déployée) · [Architecture et recette V3](docs/V3.md)
+
+| Pilier | Usage |
+|---|---|
+| Détection | Identité numérique, diagnostic externe, suivi des risques |
+| Prévention | 14 protections prioritaires, actions et corrections |
+| Conformité | Orientation NIS2/RGPD, exigences clients, préparation ReCyF |
+| Accompagnement | Assistant, fraude au RIB, centre d’urgence, 17Cyber |
+
+Le Passeport Cyber regroupe les résultats et déclarations. Aucune certification ni surveillance automatique.
+
+## Installation
+
+```bash
+npm test
+npm start
+```
+
+Tester le diagnostic sur un domaine autorisé, puis les onglets Conformité, Assistant, Urgence et Passeport. Les exemples sont fictifs. L’OCR natif dépend du navigateur ; l’IA Workers AI est optionnelle et nécessite un binding.
+
+## Documentation antérieure et architecture
+
+Les sections suivantes documentent l’architecture d’origine et les intégrations conservées. Les anciens écrans et barèmes ne décrivent pas exactement la V3.
+
 <div align="center">
 
 <img src="public/shield.svg" width="92" alt="Bouclier">
