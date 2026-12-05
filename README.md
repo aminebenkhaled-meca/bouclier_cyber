@@ -16,6 +16,10 @@ Comprendre son exposition. Former ses équipes. Vérifier avant de payer. Réagi
 
 </div>
 
+## Version 2 — branche de développement
+
+[Socle du copilote cyber](docs/V2.md) : registre des risques, historique local, préparation ReCyF et assistant de règles. Fonctionnalités serveur récurrentes encore à développer.
+
 ## Notre mission
 
 Une PME sans RSSI doit prendre des décisions de sécurité avec peu de moyens et sans maîtriser les termes techniques. Bouclier transforme les constats observables en actions compréhensibles, sans remplacer un professionnel de la sécurité.
