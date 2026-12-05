@@ -3,8 +3,8 @@ const base=process.env.BOUCLIER_URL||'http://localhost:3000';
 const tests=[
  ['SIREN','/api/company?siren=538862277',async r=>assert.equal((await r.json()).siren,'538862277')],
  ['DNS','/api/diagnostic?domain=euratechnologies.com',async r=>{const d=await r.json();const entries=Object.entries(d.records);console.table(entries.map(([name,v])=>({name,status:v.status,answers:v.answers.length})));assert.ok(entries.every(([,v])=>[0,3].includes(v.status)),'DNS responses incomplete')}],
- ['HTTPS','/api/web?domain=euratechnologies.com',async r=>{const d=await r.json();assert.ok(d.available&&d.secure.ok);console.log('HTTP status:',d.secure.status)}],
- ['Service icon','/api/icon/DNS',async r=>assert.match(r.headers.get('content-type')||'',/^image\//)],
+ ['HTTPS','/api/web?domain=euratechnologies.com',async r=>{const d=await r.json();assert.ok(d.available&&d.secure.ok);console.log('HTTP status:',d.secure.status,'Final URL:',d.secure.finalUrl,'Redirects:',d.secure.redirects?.length||0)}],
+ ['Service icon','/api/icon/DNS',async r=>{assert.match(r.headers.get('content-type')||'',/^image\//);console.log('Icon source:',r.headers.get('x-bouclier-icon'));assert.equal(r.headers.get('x-bouclier-icon'),'provider','Icon fallback is available but provider image was not retrieved')}],
  ['PDF.js','/api/pdfjs/pdf.mjs',async r=>assert.match(r.headers.get('content-type')||'',/javascript/)],
  ['PDF worker','/api/pdfjs/pdf.worker.mjs',async r=>assert.match(r.headers.get('content-type')||'',/javascript/)]
 ];
