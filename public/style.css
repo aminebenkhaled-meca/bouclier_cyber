@@ -4,3 +4,8 @@
 .guide-panel{background:var(--card);border:1px solid var(--accent);border-radius:16px;padding:17px 20px;margin-bottom:20px;box-shadow:var(--shadow)}
 .guide-panel .eyebrow{margin:0}.guide-panel .bar{margin:10px 0 14px}.guide-main{display:flex;align-items:center;justify-content:space-between;gap:20px}.guide-main h2{margin-bottom:5px}.guide-main p{max-width:760px}.guide-hint{margin-top:8px;font-size:13px;color:var(--ink)}.guide-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;min-width:220px}.btn:disabled{opacity:.45;cursor:not-allowed}.guide-actions .ghost{font-size:12px}
 @media(max-width:850px){.guide-main{display:block}.guide-actions{justify-content:flex-start;margin-top:12px;min-width:0}}@media print{.guide-panel{display:none!important}}
+
+/* Service identities: fixed footprint; never superimpose fallback text on a logo. */
+.source .service-mark{box-sizing:border-box;display:grid;place-items:center;flex:0 0 42px;width:42px;min-width:42px;max-width:42px;height:42px;overflow:hidden;background:var(--bg);border-radius:9px;padding:4px}
+.source .service-mark img{display:block;width:34px;height:34px;max-width:100%;max-height:100%;object-fit:contain;object-position:center;background:#fff;border-radius:6px}
+.source .service-mark-fallback{font-size:10px;line-height:1;text-align:center;letter-spacing:0}
