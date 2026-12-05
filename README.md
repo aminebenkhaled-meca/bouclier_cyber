@@ -1,102 +1,95 @@
 <div align="center">
 
-<img src="public/shield.svg" width="88" alt="Bouclier">
+<img src="public/shield.svg" width="92" alt="Bouclier">
 
-# BOUCLIER
-### Cybersecurity workspace for small businesses
-**Un expert cyber, sans équipe cyber.**
+# Bouclier Cyber
 
-[![Live demo](https://img.shields.io/badge/Démo-ouvrir%20Bouclier-087f73)](https://bouclier-cyber.pages.dev/)
-![Arena](https://img.shields.io/badge/Vibe%20Coding%20Arena%20II-Shield%20the%20Business-142b36)
-![Release](https://img.shields.io/badge/version-1.0%20RC-087f73)
+**La cybersécurité accessible aux TPE et PME sans responsable sécurité interne.**
 
-[Tester le produit](https://bouclier-cyber.pages.dev/) · [Démonstration](docs/DEMO.md) · [Architecture](docs/ARCHITECTURE.md) · [Business](docs/BUSINESS.md)
+Comprendre son exposition. Former ses équipes. Vérifier avant de payer. Réagir au bon moment.
+
+[![Application](https://img.shields.io/badge/Essayer-Bouclier-087f73)](https://bouclier-cyber.pages.dev/)
+![Version](https://img.shields.io/badge/MVP-1.0%20RC-142b36)
+![Cible](https://img.shields.io/badge/Cible-TPE%20%2F%20PME-2875cf)
+
+[Application](https://bouclier-cyber.pages.dev/) · [Architecture](docs/ARCHITECTURE.md) · [Business](docs/BUSINESS.md) · [Scénario](docs/DEMO.md) · [Sources](docs/SOURCES.md)
 
 </div>
 
----
+## Notre mission
 
-## 01 / The problem
+Une PME sans RSSI doit prendre des décisions de sécurité avec peu de moyens et sans maîtriser les termes techniques. Bouclier transforme les constats observables en actions compréhensibles, sans remplacer un professionnel de la sécurité.
 
-**Une petite entreprise doit prendre des décisions de cybersécurité sans disposer d'une équipe dédiée.**
+**Notre cible :** les TPE et PME françaises, en particulier leurs dirigeants et responsables administratifs ou achats, sans équipe cyber dédiée.
 
-Sophie, dirigeante fictive d'une PME industrielle de 12 salariés, reçoit une facture de 24 850 €. Le fournisseur annonce un changement de RIB. Comment vérifier avant de payer ? Et comment savoir si sa propre messagerie expose ses clients à une tentative d'usurpation ?
+## Quatre piliers, un seul espace de travail
 
-Bouclier relie ces situations dans un espace de travail unique : des données observables, une explication compréhensible et un prochain geste concret.
+![Quatre piliers de Bouclier](docs/pillars.svg)
 
-## 02 / The product
-
-| Pilier | Question utilisateur | Fonctionnalité |
-| :--- | :--- | :--- |
-| **Prévenir** | Où suis-je exposé ? | Identité SIREN, carte numérique, diagnostic externe |
-| **Sensibiliser** | Quels réflexes adopter ? | Microformations interactives |
-| **Détecter** | Puis-je payer cette facture ? | Import PDF texte, TXT, EML, IBAN et référentiel |
-| **Réagir** | Que faire maintenant ? | Checklist d'urgence, export et orientation 17Cyber |
-
-Le **Passeport Cyber** rassemble les constats et leurs limites dans un rapport partageable. Ce n'est pas une certification.
-
-## 03 / Live demo — trois minutes
-
-```mermaid
-flowchart LR
- A["1 · SIREN + domaine"] --> B["2 · Diagnostic réel"]
- B --> C["3 · Preuves + actions"]
- C --> D["4 · Facture fournisseur"]
- D --> E{"RIB différent ?"}
- E -->|Oui| F["Suspendre et contre-appeler"]
- E -->|Non| G["Contrôles habituels"]
- F --> H["Centre urgence / 17Cyber"]
-```
-
-| Temps | Démonstration |
+| Pilier | Valeur pour la PME |
 |---|---|
-| 0:00–1:00 | Sophie, son problème, notre proposition |
-| 1:00–1:35 | Diagnostic réel EuraTechnologies : SIREN **538862277**, domaine **euratechnologies.com**, sous réserve d'autorisation |
-| 1:35–2:00 | Identité numérique, source DNS et recommandation |
-| 2:00–2:35 | MecaNord Démo : facture habituelle puis RIB modifié |
-| 2:35–3:00 | Centre d'urgence et accès public pour le jury |
+| **Prévention** | Identifier les risques visibles, les prestataires et les mesures à examiner. |
+| **Sensibilisation** | Apprendre les bons réflexes à travers des microformations. |
+| **Détection** | Vérifier les coordonnées bancaires reçues par rapport à une référence approuvée. |
+| **Réaction** | Agir rapidement, conserver les preuves et contacter les services compétents. |
 
-**Important :** choisir « Diagnostic EuraTechnologies », confirmer l'autorisation et lancer l'analyse. Le mode archive ne contient que trois preuves historiques ; le laboratoire est fictif. Aucun virement réel ne doit être effectué.
+Le **Passeport Cyber** relie les constats, les mesures internes déclarées et les actions. Il ne constitue pas une certification.
 
-## 04 / Engineering — real data, explainable rules
+## Une journée dans une PME
 
-![Architecture Bouclier Cyber — navigateur, Cloudflare, sources publiques et assistance](docs/architecture.svg)
+Sophie, dirigeante fictive d'une PME de mécanique de 12 personnes, veut protéger son entreprise sans recruter de RSSI. Elle découvre son exposition grâce à son SIREN et son domaine, sensibilise son équipe à la fraude, puis contrôle une facture de 24 850 € dont les coordonnées bancaires ont changé. Si un paiement est déjà parti, le centre d'urgence lui indique les premières démarches.
 
-[Ouvrir le schéma en grand](docs/architecture.svg) · [Architecture détaillée et séquence des appels](docs/ARCHITECTURE.md)
+![Séquence de bout en bout](docs/sequence.svg)
 
+Pour reproduire le diagnostic réel : SIREN **538862277**, domaine **euratechnologies.com** (avec autorisation), ou votre propre domaine. La fiche entreprise provient d'une API publique ; le rattachement du domaine est déclaré, non certifié. Les factures et les trois fournisseurs du laboratoire sont fictifs. Ne jamais effectuer de virement de test.
 
-| Source / technologie | Utilisation réelle |
-|---|---|
-| [Recherche d'entreprises](https://recherche-entreprises.api.gouv.fr/docs/) | API REST, recherche exacte par SIREN |
-| [Google Public DNS](https://developers.google.com/speed/public-dns/docs/doh/json) | DNS over HTTPS, résultats et statuts |
-| [HTTP](https://developer.mozilla.org/fr/docs/Web/HTTP) | Requêtes HEAD non intrusives, périmètre fixe |
-| [PDF.js](https://mozilla.github.io/pdf.js/) | Lecture locale des PDF textuels |
-| [Cloudflare Pages](https://developers.cloudflare.com/pages/) | Hébergement et fonctions serveur |
-| [17Cyber](https://17cyber.gouv.fr/), [ANSSI](https://cyber.gouv.fr/), [CNIL](https://www.cnil.fr/) | Liens et références officielles, pas des API connectées |
+## Architecture technique
 
-### Périmètre des 14 critères
+![Architecture générale](docs/architecture.svg)
 
-| Messagerie | DNS et infrastructure | Web |
+[Architecture détaillée](docs/ARCHITECTURE.md) · [Séquence](docs/sequence.svg) · [Sécurité](docs/security.svg)
+
+### Services et intégrations
+
+| Source | Rôle | Type |
+|---|---|---|
+| <img src="docs/icons/api.svg" width="30" alt=""> **[Recherche d’entreprises](https://recherche-entreprises.api.gouv.fr/docs/)** | Identité légale par SIREN | API publique |
+| <img src="docs/icons/google.svg" width="27" alt=""> **[Google Public DNS](https://developers.google.com/speed/public-dns/docs/doh/json)** | SPF, DMARC, MX, NS et autres réponses DNS | API DoH |
+| <img src="docs/icons/reference.svg" width="30" alt=""> **[HTTP / HTTPS](https://developer.mozilla.org/fr/docs/Web/HTTP)** | Requêtes HEAD sur les domaines autorisés | Contrôle direct |
+| <img src="docs/icons/mozilla.svg" width="27" alt=""> **[PDF.js](https://mozilla.github.io/pdf.js/)** | Lecture de PDF textuels dans le navigateur | Bibliothèque locale à l'exécution |
+| <img src="docs/icons/jsdelivr.svg" width="27" alt=""> **[jsDelivr](https://www.jsdelivr.com/)** | Distribution de PDF.js et worker | CDN |
+| <img src="docs/icons/cloudflare.svg" width="27" alt=""> **[Cloudflare Pages](https://developers.cloudflare.com/pages/)** | Interface publique et API serveur | Hébergement |
+| <img src="docs/icons/help.svg" width="30" alt=""> **[17Cyber](https://17cyber.gouv.fr/)** | Orientation en cas d'incident | Lien officiel |
+| <img src="docs/icons/reference.svg" width="30" alt=""> **[ANSSI / MesServicesCyber](https://messervices.cyber.gouv.fr/)** | Bonnes pratiques et accompagnement | Références officielles |
+| <img src="docs/icons/privacy.svg" width="30" alt=""> **[CNIL](https://www.cnil.fr/)** | Protection des données et démarches | Référence officielle |
+
+Les logos techniques sont issus de Simple Icons. Les services publics sont représentés par des pictogrammes neutres lorsque les droits d'utilisation des logotypes ne sont pas établis. Aucune affiliation ou approbation institutionnelle n'est revendiquée.
+
+### 14 critères de diagnostic
+
+| Messagerie | Domaine & infrastructure | Site Internet |
 |---|---|---|
 | SPF, DMARC, DKIM, MX, MTA-STS, TLS-RPT | NS, A/AAAA, CAA, DNSSEC | HTTPS/TLS, HSTS, CSP, en-têtes HTTP |
 
-Les résultats disponibles ne sont pas un score de conformité. Une absence observée est une information ; une erreur réseau n'est pas une preuve d'absence. DKIM requiert un sélecteur. L'expiration TLS, la validation récursive SPF et l'héritage DMARC complet restent hors validation exhaustive.
+Les résultats observés, les anomalies et les contrôles non confirmés sont distincts. Les vérifications web directes sont réservées aux domaines autorisés ; DKIM requiert un sélecteur. L'expiration TLS, la validation récursive SPF et l'héritage DMARC complet ne sont pas vérifiés exhaustivement.
 
-## 05 / Fraud Guard — supplier trust
+## Sécurité et confidentialité
 
-Trois références fictives préchargées : MecaNord, ElecNord et LogiNord. Deux scénarios par fournisseur : facture habituelle et coordonnées modifiées. Les IBAN de test ont une structure mathématiquement valide, mais ne constituent pas une preuve de compte bancaire ou de titulaire.
+![Frontières de confiance](docs/security.svg)
 
-Les documents restent dans le navigateur. Les références réelles seront alimentées à terme par un référentiel privé approuvé (ERP/CSV), jamais par apprentissage automatique depuis une facture suspecte.
+Les factures et IBAN sont traités dans le navigateur. Les API servent à récupérer des données publiques et des ressources techniques. Le référentiel fournisseur du MVP comprend trois entrées fictives, sans accès bancaire ni vérification du titulaire. Le contrôle mathématique et la comparaison ne garantissent pas la légitimité d'un paiement.
 
-## 06 / Market & business
+## Positionnement et évolution
 
-Cible : TPE/PME sans RSSI. Positionnement : relier diagnostic, prévention, paiement et réaction dans un seul parcours. Alternatives et complémentarités : Internet.nl, MonAideCyber, 17Cyber, solutions spécialisées de sécurisation des paiements. Hypothèse commerciale : diagnostic gratuit, abonnement pour suivi et référentiel privé, offre B2B avec connecteurs ERP. Aucun prix ou chiffre de traction validé à ce stade.
+Bouclier réunit dans une même expérience les contrôles techniques, la sensibilisation, le contrôle fournisseur et l'orientation en cas d'incident. Internet.nl, MonAideCyber, 17Cyber et les solutions spécialisées de paiement sont des alternatives ou compléments, pas des partenaires revendiqués.
 
-[Business et concurrence](docs/BUSINESS.md)
+Hypothèse commerciale : diagnostic gratuit ; offre PME avec suivi, référentiel privé et rapports ; offre B2B avec connecteurs ERP. Ces fonctionnalités commerciales restent à développer et valider. NIS2 peut constituer une pression contractuelle indirecte via les donneurs d'ordre ; aucune conclusion de conformité automatique n'est revendiquée.
 
-## 07 / Run locally
+[Business et positionnement](docs/BUSINESS.md)
 
-Prérequis : Node.js 22+, Git, accès Internet pour les contrôles réels.
+## Installation et recette
+
+<p><img src="docs/icons/nodedotjs.svg" width="25" alt="Node.js"> &nbsp; Node.js 22+ &nbsp; <img src="docs/icons/javascript.svg" width="25" alt="JavaScript"> &nbsp; JavaScript natif</p>
 
 ```bash
 git clone https://github.com/aminebenkhaled-meca/bouclier_cyber.git
@@ -105,47 +98,31 @@ npm test
 npm start
 ```
 
-Ouvrir http://localhost:3000. Dans un second terminal :
+Ouvrir http://localhost:3000. Dans un second terminal, exécuter `npm run test:live` pour vérifier les six intégrations réseau. Les tests unitaires ne prouvent pas la disponibilité des sources réelles.
 
-```bash
-npm run test:live
-```
-
-La commande vérifie six endpoints locaux avec appels externes réels : SIREN, DNS, HTTPS, icône, PDF.js et worker PDF. Elle affiche les échecs au lieu de les masquer. Les tests unitaires utilisent des réponses simulées et ne prouvent pas la disponibilité Internet.
-
-### Deploy
-
-Cloudflare Pages : branche main, dossier public, build vide. Déploiement manuel depuis la racine :
+Déploiement depuis la racine :
 
 ```bash
 npx wrangler pages deploy public --project-name=bouclier-cyber --branch=main
 ```
 
-## 08 / Repository map
-
 | Fichier | Responsabilité |
 |---|---|
-| public/app.js | Parcours, règles, visualisations, analyse locale |
-| lib/api.mjs | Connecteurs publics et contrôles réseau bornés |
-| server.mjs | Serveur Node.js local |
-| functions/ | Adaptateur Cloudflare Pages |
-| tests/ | Tests automatisés |
-| scripts/smoke-live.mjs | Recette des intégrations réelles |
-| [Architecture](docs/ARCHITECTURE.md) | Diagrammes et frontières de confiance |
-| [Sources](docs/SOURCES.md) | Références et statut des intégrations |
-| [Démo](docs/DEMO.md) | Scénario et recette |
-| [Business](docs/BUSINESS.md) | Marché, positionnement et modèle |
+| `public/app.js` | Interface, règles, visualisations, analyse locale |
+| `lib/api.mjs` | Connecteurs publics et contrôles bornés |
+| `server.mjs`, `functions/` | Exécution locale et Cloudflare |
+| `tests/`, `scripts/smoke-live.mjs` | Recette automatisée et tests réseau |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Diagrammes et frontières de confiance |
+| [docs/SOURCES.md](docs/SOURCES.md) | Sources et statuts des intégrations |
+| [docs/DEMO.md](docs/DEMO.md) | Scénario et recette |
+| [docs/BUSINESS.md](docs/BUSINESS.md) | Marché et modèle économique |
 
-## 09 / Trust & limitations
-
-Produit indépendant, sans affiliation institutionnelle revendiquée. Aucun pentest, accès à la messagerie ou transfert de facture à une IA externe. Le lien entre SIREN et domaine est confirmé par l'utilisateur, pas certifié automatiquement. Le widget 17Cyber, les quotas distribués et la recette complète en production restent à finaliser. Les favicons servent à identifier les sources ; aucun partenariat n'est sous-entendu.
+**État du MVP :** le dernier test réel communiqué avant les correctifs a confirmé SIREN, DNS (10/10 réponses), HTTPS et les deux ressources PDF.js ; la récupération d'icône avait échoué. Les corrections suivantes, les parcours navigateur et les quotas distribués restent à valider. Le widget 17Cyber n'est pas encore intégré.
 
 ---
 
 <div align="center">
 
-**Vibe Check · Vibe Coding Arena II · Arena 3**
-
-Prévenir · Sensibiliser · Détecter · Réagir
+**Vibe Check · Vibe Coding Arena II · Arena 3 — Shield the Business**
 
 </div>

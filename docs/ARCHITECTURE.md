@@ -4,10 +4,18 @@
 
 Le navigateur exécute les règles et conserve les données de session. Le serveur fournit les données publiques et les ressources fixes. Les documents financiers ne sont pas transmis au serveur.
 
-## Séquence des appels
+## Parcours complet de la PME
+
+![Séquence de bout en bout](sequence.svg)
+
+## Frontières de confiance
+
+![Sécurité des données](security.svg)
+
+## Séquence technique des appels
 ```mermaid
 sequenceDiagram
- participant U as Utilisateur
+ participant U as Dirigeant de PME
  participant B as Navigateur
  participant C as Pages Functions
  participant G as Recherche entreprises
