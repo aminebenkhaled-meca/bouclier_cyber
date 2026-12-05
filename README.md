@@ -18,6 +18,8 @@ Comprendre son exposition. Former ses équipes. Vérifier avant de payer. Réagi
 
 ## Version 2 — branche de développement
 
+Score déclaré avec couverture, 14 questions PME, registre de risques chiffré, simulation financière et assistant hybride optionnel. [Méthode et activation AI](docs/V2.md).
+
 [Socle du copilote cyber](docs/V2.md) : registre des risques, historique local, préparation ReCyF et assistant de règles. Fonctionnalités serveur récurrentes encore à développer.
 
 ## Notre mission
