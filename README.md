@@ -60,27 +60,10 @@ flowchart LR
 
 ## 04 / Engineering — real data, explainable rules
 
-```mermaid
-flowchart TB
- subgraph Browser["Navigateur — données de session"]
- UI["Interface Bouclier"] --> ENGINE["Règles et preuves"]
- UI --> DOC["PDF.js / extraction locale"]
- DOC --> PAY["MOD97 + comparaison fournisseur"]
- PAY --> INCIDENT["Centre urgence"]
- ENGINE --> REPORT["Passeport Cyber"]
- end
- subgraph Backend["Cloudflare Pages Functions / Node.js"]
- API["API Bouclier"] --> LEGAL["Recherche entreprises"]
- API --> DNS["Google DNS over HTTPS"]
- API --> WEB["HTTP HEAD — domaines autorisés"]
- API --> ASSET["PDF.js / icônes — sources fixes"]
- end
- UI -->|"SIREN + domaine"| API
- API -->|"Résultats datés"| ENGINE
- INCIDENT --> HELP["17Cyber — lien officiel"]
- classDef green fill:#d8f4ec,stroke:#087f73,color:#12352f
- class ENGINE,PAY,REPORT green
-```
+![Architecture Bouclier Cyber — navigateur, Cloudflare, sources publiques et assistance](docs/architecture.svg)
+
+[Ouvrir le schéma en grand](docs/architecture.svg) · [Architecture détaillée et séquence des appels](docs/ARCHITECTURE.md)
+
 
 | Source / technologie | Utilisation réelle |
 |---|---|
