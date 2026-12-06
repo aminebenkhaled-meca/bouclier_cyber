@@ -44,3 +44,17 @@ Après réussite, relire la galerie et committer `README.md` et `docs/screenshot
 ## Recette réseau et production
 
 Le déploiement Cloudflare e63b59e7 a réussi avant la récupération de la V3.1. Il ne valide donc pas la V3.1. Exécuter séparément `npm run test:live` et redéployer la version courante. Vérifier la version affichée, les API et les parcours réels autorisés. Les captures de laboratoire ne constituent pas une preuve de fonctionnement de toutes les API live, du LLM optionnel ou d'une conformité réglementaire.
+
+## Activation Workers AI en production
+
+Après le déploiement [ae7d4509](https://ae7d4509.bouclier-cyber.pages.dev/), l'équipe a exécuté :
+
+```powershell
+Invoke-RestMethod "https://bouclier-cyber.pages.dev/api/ai/explain?signals=bank,urgency"
+```
+
+Résultat communiqué : available=True, model=@cf/meta/llama-3.3-70b-instruct-fp8-fast, explication non vide. La colonne explication était tronquée dans le terminal. La configuration et le modèle sont dans le commit 4b92d29. Test API distinct des six contrôles réseau et des 38 tests précédents. La vérification navigateur de l'IA et la limitation des requêtes restent à compléter.
+
+## Mode démo prérempli
+
+Un test d'interaction avec API simulées vérifie le préremplissage, l'absence d'appel au démarrage, la transition explicite vers Meca Industrie, la validation des quatre réponses, l'analyse de l'e-mail (9/13), la suspension du paiement, la checklist, le Passeport et la restauration sans écriture locale. La recette hors ligne demeure disponible sur #demo-lab. La suite Node et la recette navigateur doivent être relancées sur le nouveau commit.

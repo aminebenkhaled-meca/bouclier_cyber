@@ -12,6 +12,7 @@
 | NIST CSF | Référentiel | https://www.nist.gov/cyberframework |
 | PDF.js | Bibliothèque locale à l'exécution | https://mozilla.github.io/pdf.js/ |
 | Cloudflare | Hébergement | https://developers.cloudflare.com/pages/ |
+| Workers AI | Explication des signaux, API testée en production | https://developers.cloudflare.com/workers-ai/ |
 | SPF | RFC 7208 | https://www.rfc-editor.org/rfc/rfc7208 |
 | DKIM | RFC 6376 | https://www.rfc-editor.org/rfc/rfc6376 |
 | DMARC | RFC 7489, référence historique du moteur | https://www.rfc-editor.org/rfc/rfc7489 |

@@ -7,11 +7,13 @@
 
 **Le copilote cybersécurité des PME sans expert sécurité interne.**
 
+Les règles détectent. L’IA explique. L’humain décide.
+
 Diagnostic numérique sur données publiques, suivi des risques, préparation NIS2/RGPD et ReCyF, analyse de contenus suspects, aide à la réaction et Passeport Cyber.
 
 ![Version](https://img.shields.io/badge/V3.1-release_candidate-087f73)
 
-[Application publique](https://bouclier-cyber.pages.dev/) · [Parcours guidé](https://bouclier-cyber.pages.dev/#demo-guide) · [Architecture](docs/ARCHITECTURE.md) · [Business](docs/BUSINESS.md)
+[Application publique](https://bouclier-cyber.pages.dev/) · [Mode démo prêt à tester](https://bouclier-cyber.pages.dev/#demo-guide) · [Démo hors ligne](https://bouclier-cyber.pages.dev/#demo-lab) · [Architecture](docs/ARCHITECTURE.md) · [Business](docs/BUSINESS.md)
 
 </div>
 
@@ -27,7 +29,7 @@ Détection : carte numérique et risques. Prévention : protections et contrôle
 
 ![Parcours](docs/sequence.svg)
 
-Six étapes dans les écrans réels : diagnostic, préparation, assistant, contrôle de RIB, urgence et Passeport. Données fictives, règles réellement exécutées. Quitter restaure l'espace initial. Aucun paiement réel. Un diagnostic réseau autorisé est disponible séparément.
+Le **mode démo** préremplit le diagnostic de FEREST Énergies (SIREN 448113514, domaine ferest-energies.fr), modifiable et lancé uniquement après autorisation. Après le résultat public, il bascule vers une entreprise fictive indépendante : préparation, e-mail, RIB de 24 850 €, urgence et Passeport. Les réponses et documents sont déjà saisis ; les calculs se déclenchent sur les actions de l'utilisateur. Aucun paiement ni enregistrement de simulation dans un dossier réel. Quitter restaure l'espace initial. [Instructions et limites](docs/DEMO.md) · [Données JSON](docs/demo-ferest.json). Le parcours entièrement fictif reste disponible via `#demo-lab` (diagramme et captures historiques ci-dessous).
 
 ## Validation et captures
 
@@ -69,7 +71,22 @@ Captures de la recette navigateur V3.1.0-rc.1, scénario fictif, actions réelle
 | <img src="docs/icons/help.svg" width="30" alt=""> **[17Cyber](https://17cyber.gouv.fr/)** | Orientation en cas d'incident | Lien officiel |
 | <img src="docs/icons/reference.svg" width="30" alt=""> **[ANSSI / MesServicesCyber](https://messervices.cyber.gouv.fr/)** | Bonnes pratiques et accompagnement | Références officielles |
 | <img src="docs/icons/privacy.svg" width="30" alt=""> **[CNIL](https://www.cnil.fr/)** | Protection des données et démarches | Référence officielle |
-| <img src="docs/icons/cloudflare.svg" width="27" alt=""> Workers AI | Explication de catégories de signaux | Option à activer |
+| <img src="docs/icons/cloudflare.svg" width="27" alt=""> [Workers AI / Llama 3.3 70B](https://developers.cloudflare.com/workers-ai/) | Explication des signaux prédéfinis | API testée en production |
+
+## Intelligence artificielle — activée en production
+
+```mermaid
+flowchart LR
+ A["E-mail / texte privé"] --> B["Règles locales"]
+ B --> C["Signaux + score + actions"]
+ C -->|"Codes autorisés uniquement"| D["Pages Functions"]
+ D --> E["Workers AI · Llama 3.3 70B"]
+ E --> F["Explication"]
+ C --> F
+ F --> G["Décision humaine"]
+```
+
+Le modèle `@cf/meta/llama-3.3-70b-instruct-fp8-fast` utilise le binding `AI` et `ENABLE_AI=true` dans [wrangler.toml](wrangler.toml). Le test PowerShell communiqué par l'équipe après [le déploiement ae7d4509](https://ae7d4509.bouclier-cyber.pages.dev/) a renvoyé `available: True`, le modèle attendu et une explication. Le LLM ne reçoit ni les e-mails bruts, ni les factures, ni les IBAN. Les règles restent disponibles en cas d'erreur IA. [Relevé de validation](docs/VALIDATION.md).
 
 ## Méthodes
 
@@ -80,7 +97,7 @@ Captures de la recette navigateur V3.1.0-rc.1, scénario fictif, actions réelle
 ```bash
 git clone https://github.com/aminebenkhaled-meca/bouclier_cyber.git
 cd bouclier_cyber
-git switch v2/cyber-copilot
+git switch main
 npm test
 npm start
 ```
@@ -89,6 +106,6 @@ http://localhost:3000/#demo-guide — test réseau séparé : `npm run test:live
 
 ## Limites
 
-Pas d'audit exhaustif, de certification, de surveillance automatique ou de stockage serveur sécurisé. OCR natif ou transcription ; pas de réputation URL externe. Workers AI nécessite binding AI, ENABLE_AI=true et quotas. 17Cyber est un lien officiel, widget non activé. Aucun partenariat institutionnel revendiqué.
+Pas d'audit exhaustif, de certification, de surveillance automatique ou de stockage serveur sécurisé. OCR natif ou transcription ; pas de réputation URL externe. Workers AI est configuré en production ; quotas et limitation des requêtes à renforcer. 17Cyber est un lien officiel, widget non activé. Aucun partenariat institutionnel revendiqué.
 
 [Sources](docs/SOURCES.md) · [Recette](docs/DEMO.md) · [Méthode](docs/V3.md) · [Roadmap](docs/ROADMAP.md)

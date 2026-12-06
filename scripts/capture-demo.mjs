@@ -56,7 +56,7 @@ try{
   console.log('OK '+filename+' — '+label);
  };
  const next=async n=>{await page.locator('[data-action="guide-next"]').click();await step(n)};
- await page.goto(origin+'/#demo-guide',{waitUntil:'domcontentloaded'});
+ await page.goto(origin+'/#demo-lab',{waitUntil:'domcontentloaded'});
  await step(1);
  await page.locator('.v3-id-center').getByText('Meca Industrie',{exact:false}).waitFor({state:'visible'});
  assert.equal(await page.locator('.v3-id-map [data-control]').count(),8);
