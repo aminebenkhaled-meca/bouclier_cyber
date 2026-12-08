@@ -64,6 +64,7 @@ const finding=(state,severity,confidence,priority)=>({state,severity,confidence,
 function spfFinding(c,raw){
  if(/Aucun SPF publié/i.test(raw)||c.status==='bad'){return finding('risk','élevée','Observation directe',1);}
  if(/(?:^|\s)-all(?:\s|"|$)/i.test(raw)){return favorable();}
+ if(/(?:^|\s)\?all(?:\s|"|$)/i.test(raw)){return finding('risk','modérée','Politique neutre observée (?all)',2);}
  if(c.status==='warn'){return finding('review','modérée','Limitée — SPF récursif non vérifié',2);}
  return null;
 }
@@ -81,6 +82,8 @@ function webFinding(c,raw){
 function specificFinding(c,raw){
  if(c.key==='spf'){return spfFinding(c,raw);}
  if(c.key==='dmarc'){return dmarcFinding(c,raw);}
+ if(c.key==='https'&&c.status==='bad'){return finding('risk','élevée','Observation directe',1);}
+ if(c.key==='dnssec'&&/Aucun enregistrement DS/i.test(raw)){return finding('review','faible','Observation directe : aucun DS publié',3);}
  if(OBSERVED_WEB_KEYS.has(c.key)){return webFinding(c,raw);}
  return null;
 }

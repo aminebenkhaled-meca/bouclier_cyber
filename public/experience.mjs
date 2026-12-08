@@ -24,16 +24,21 @@ function dmarcPolicy(line){
  return observation(.5,'Quarantaine publiée');
 }
 function dmarcSignal(c,raw){
+ if(/Aucun DMARC publié/i.test(raw)){return observation(0,'Aucune politique publiée');}
  const lines=policyLines(raw,/^v=DMARC1(?:;|$)/i);
  if(c.status==='bad'||lines.length>1){return observation(0,'Anomalie de publication');}
  if(lines.length===1){return dmarcPolicy(lines[0]);}
  return observation(null,'Héritage à vérifier');
 }
-function dkimSignal(_c,raw){
+function dkimSignal(c,raw){
  if(/(?:^|;)\s*p\s*=\s*[a-z0-9+/]{20,}/i.test(raw)){return observation(1,'Clé publiée pour le sélecteur');}
+ if(/Clé révoquée/i.test(raw)){return observation(0,'Clé révoquée');}
+ if(/sélecteurs courants/i.test(raw)){return observation(null,'Aucune clé sur les sélecteurs courants');}
  return observation(null,'Signature à confirmer');
 }
 function httpsSignal(c,raw){
+ if(c.status==='bad'){return observation(0,'HTTPS indisponible');}
+ if(c.status==='warn'){return observation(.5,'HTTPS sans redirection depuis HTTP');}
  if(/Connexion HTTPS acceptée/i.test(raw)||c.status==='pass'){return observation(1,'Connexion HTTPS observée');}
  return observation(null,'Connexion à confirmer');
 }
@@ -53,11 +58,21 @@ function headerSignal(c){
  if(needsReview(c)){return observation(.5,'En-têtes à examiner');}
  return observation(null,'En-têtes à vérifier');
 }
-function dnssecSignal(c){
+function dnssecSignal(c,raw){
  if(c.status==='pass'){return observation(1,'Réponse authentifiée observée');}
+ if(/Aucun enregistrement DS/i.test(raw)){return observation(0,'DNSSEC non activé');}
  return observation(null,'Chaîne DNSSEC à confirmer');
 }
-const signalRules=new Map([['spf',spfSignal],['dmarc',dmarcSignal],['dkim',dkimSignal],['https',httpsSignal],['hsts',hstsSignal],['csp',cspSignal],['headers',headerSignal],['dnssec',dnssecSignal]]);
+// Bonnes pratiques avancées, hors indice : affichées sans peser sur le score.
+function publishedSignal(present,absent){
+ return (c,raw)=>{
+  if(c.status==='pass'){return observation(1,present);}
+  if(/Sans objet/i.test(raw)){return observation(null,'Sans objet');}
+  if(c.status==='info'){return observation(.5,absent);}
+  return observation(null,'Information technique');
+ };
+}
+const signalRules=new Map([['spf',spfSignal],['dmarc',dmarcSignal],['dkim',dkimSignal],['https',httpsSignal],['hsts',hstsSignal],['csp',cspSignal],['headers',headerSignal],['dnssec',dnssecSignal],['caa',publishedSignal('Autorités de certification restreintes','Aucune restriction publiée')],['mta',publishedSignal('MTA-STS publié','MTA-STS non publié')],['tlsrpt',publishedSignal('Rapports TLS publiés','TLS-RPT non publié')]]);
 export function signal(c){
  if(!c||c.status==='unknown'){return observation(null,'À vérifier');}
  const rule=signalRules.get(c.key);

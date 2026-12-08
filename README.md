@@ -64,7 +64,7 @@ Captures de la recette navigateur V3.1.0-rc.1, scénario fictif, actions réelle
 |---|---|---|
 | <img src="docs/icons/api.svg" width="30" alt=""> **[Recherche d’entreprises](https://recherche-entreprises.api.gouv.fr/docs/)** | Identité légale par SIREN | API publique |
 | <img src="docs/icons/google.svg" width="27" alt=""> **[Google Public DNS](https://developers.google.com/speed/public-dns/docs/doh/json)** | SPF, DMARC, MX, NS et autres réponses DNS | API DoH |
-| <img src="docs/icons/reference.svg" width="30" alt=""> **[HTTP / HTTPS](https://developer.mozilla.org/fr/docs/Web/HTTP)** | Requêtes HEAD sur les domaines autorisés | Contrôle direct |
+| <img src="docs/icons/reference.svg" width="30" alt=""> **[HTTP / HTTPS](https://developer.mozilla.org/fr/docs/Web/HTTP)** | Requêtes HEAD (GET sans lecture du contenu si HEAD est refusé) sur tout domaine public ; chaque hôte doit résoudre vers des adresses publiques ; 12 contrôles par minute et par adresse | Contrôle direct |
 | <img src="docs/icons/mozilla.svg" width="27" alt=""> **[PDF.js](https://mozilla.github.io/pdf.js/)** | Lecture de PDF textuels dans le navigateur | Bibliothèque locale à l'exécution |
 | <img src="docs/icons/jsdelivr.svg" width="27" alt=""> **[jsDelivr](https://www.jsdelivr.com/)** | Distribution de PDF.js et worker | CDN |
 | <img src="docs/icons/cloudflare.svg" width="27" alt=""> **[Cloudflare Pages](https://developers.cloudflare.com/pages/)** | Interface publique et API serveur | Hébergement |
@@ -90,7 +90,7 @@ Le modèle `@cf/meta/llama-3.3-70b-instruct-fp8-fast` utilise le binding `AI` et
 
 ## Méthodes
 
-14 contrôles externes, dont huit propriétés pondérées dans l'indice observable. Couverture et intervalle séparés. Criticité = impact × vraisemblance indicative sur 25. 14 questions internes déclaratives et 152 identifiants ReCyF répartis en 20 objectifs. Orientation juridique non certifiante. Les documents et IBAN restent locaux ; l'IA ne reçoit que des codes prédéfinis.
+14 contrôles externes, dont huit propriétés pondérées dans l'indice observable. Couverture et intervalle séparés ; en dessous de 60 % de couverture, l'interface affiche le nombre de propriétés notées au lieu d'un score. DKIM est recherché sur 16 sélecteurs courants quand aucun n'est fourni ; DNSSEC sans enregistrement DS est signalé « non activé » ; CAA, MTA-STS et TLS-RPT sont affichés comme bonnes pratiques avancées, hors indice. Criticité = impact × vraisemblance indicative sur 25. 14 questions internes déclaratives et 152 identifiants ReCyF répartis en 20 objectifs. Orientation juridique non certifiante. Les documents et IBAN restent locaux ; l'IA ne reçoit que des codes prédéfinis.
 
 ## Installation
 
