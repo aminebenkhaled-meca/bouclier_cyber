@@ -29,7 +29,7 @@ test('live demo: prefilled, explicit launch, isolated simulations, workspace res
   const form={id:'scan',fields,classList:{add(){},remove(){}},querySelector:()=>node()};
   for(const fn of events.submit||[])await fn({target:form,preventDefault(){}});
   listeners.hashchange();
-  assert.equal(calls.length,3);assert.match(content(),/FEREST test public/);assert.match(content(),/DIAGNOSTIC PUBLIC RÉEL/);assert.equal(writes.length,0);
+  assert.equal(calls.length,4);assert.ok(calls.some(u=>u.startsWith('/api/lookalikes?domain=')));assert.match(content(),/FEREST test public/);assert.match(content(),/DIAGNOSTIC PUBLIC RÉEL/);assert.equal(writes.length,0);
   await click({action:'guide-next'});assert.match(content(),/4\/14 réponses/);assert.match(content(),/DONNÉES FICTIVES/);assert.match(content(),/data-action="guide-next" disabled/);assert.match(nodes.get('#workspace').textContent,/Meca Industrie/);
   await click({action:'guide-validate-practice'});await click({action:'guide-next'});
   assert.match(content(),/mecan0rd\.example/);
@@ -42,6 +42,6 @@ test('live demo: prefilled, explicit launch, isolated simulations, workspace res
   for(const fn of events.change||[])await fn({target:{dataset:{v3step:'0'},checked:true}});
   await click({action:'guide-next'});assert.match(content(),/Résumé dirigeant/);
   await click({action:'guide-next'});assert.match(nodes.get('#detail').innerHTML,/Parcours terminé/);assert.match(nodes.get('#workspace').textContent,/Mon entreprise/);
-  assert.equal(writes.length,0);assert.equal(calls.length,3);
+  assert.equal(writes.length,0);assert.equal(calls.length,4);
  }finally{globalThis.fetch=originalFetch;globalThis.FormData=originalFormData}
 });

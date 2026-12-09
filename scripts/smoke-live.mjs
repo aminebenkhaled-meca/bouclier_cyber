@@ -6,6 +6,8 @@ const tests=[
  ['HTTPS','/api/web?domain=euratechnologies.com',async r=>{const d=await r.json();assert.ok(d.available&&d.secure.ok);console.log('HTTP status:',d.secure.status,'Final URL:',d.secure.finalUrl,'Redirects:',d.secure.redirects?.length||0)}],
  ['HTTPS tout domaine public','/api/web?domain=example.com',async r=>{const d=await r.json();assert.ok(d.available&&d.secure.ok,d.reason);console.log('Domaine hors démo :',d.domain,'HTTP',d.secure.status,'site final',d.finalHost)}],
  ['Web refusé si adresse privée','/api/web?domain=localtest.me',async r=>{const d=await r.json();assert.equal(d.available,false);console.log('Refus :',d.reason)}],
+ ['SPF et DMARC détaillés','/api/diagnostic?domain=example.com',async r=>{const d=await r.json();assert.ok(d.mail&&d.mail.spf&&d.mail.dmarc,'détails messagerie absents');console.log('SPF :',d.mail.spf.record,'· recherches DNS',d.mail.spf.lookups,'· complet',d.mail.spf.complete)}],
+ ['Domaines sosies','/api/lookalikes?domain=example.com',async r=>{const d=await r.json();assert.ok(d.available,d.reason);assert.ok(d.checked>0);console.log('Variantes testées :',d.checked,'· existantes :',d.found.length,'· sans réponse :',d.unknown)}],
  ['Service icon','/api/icon/DNS',async r=>{assert.match(r.headers.get('content-type')||'',/^image\//);console.log('Icon source:',r.headers.get('x-bouclier-icon'));assert.equal(r.headers.get('x-bouclier-icon'),'provider','Icon fallback is available but provider image was not retrieved')}],
  ['PDF.js','/api/pdfjs/pdf.mjs',async r=>assert.match(r.headers.get('content-type')||'',/javascript/)],
  ['PDF worker','/api/pdfjs/pdf.worker.mjs',async r=>assert.match(r.headers.get('content-type')||'',/javascript/)]

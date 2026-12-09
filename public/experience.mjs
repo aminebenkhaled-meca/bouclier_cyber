@@ -1,4 +1,5 @@
 // Bouclier V3: indice experimental des proprietes publiques observees.
+import {effectiveDmarc} from './mailauth.mjs';
 export const OBS_VERSION='observable-3.0';
 export const OBS_WEIGHTS={spf:20,dmarc:30,dkim:10,https:15,hsts:5,csp:5,headers:10,dnssec:5};
 const observation=(value,label)=>({value,label});
@@ -6,6 +7,7 @@ const needsReview=c=>c.status==='warn'||c.status==='bad';
 function policyLines(raw,re){return raw.split('\n').map(l=>l.trim()).filter(l=>re.test(l));}
 function spfSignal(c,raw){
  const lines=policyLines(raw,/^v=spf1(?:\s|$)/i);
+ if(/SPF invalide/i.test(raw)){return observation(0,'SPF invalide');}
  if(c.status==='bad'||lines.length>1||/Aucun SPF publié/i.test(raw)){return observation(0,'Anomalie de publication');}
  if(lines.length!==1){return observation(null,'Politique à examiner');}
  const line=lines[0];
@@ -26,7 +28,10 @@ function dmarcPolicy(line){
 function dmarcSignal(c,raw){
  if(/Aucun DMARC publié/i.test(raw)){return observation(0,'Aucune politique publiée');}
  const lines=policyLines(raw,/^v=DMARC1(?:;|$)/i);
+ if(/DMARC invalide/i.test(raw)){return observation(0,'DMARC invalide');}
  if(c.status==='bad'||lines.length>1){return observation(0,'Anomalie de publication');}
+ const e=effectiveDmarc(raw);
+ if(e.inherited){return dmarcPolicy('v=DMARC1; p='+e.policy+'; pct='+e.pct);}
  if(lines.length===1){return dmarcPolicy(lines[0]);}
  return observation(null,'Héritage à vérifier');
 }
@@ -72,7 +77,13 @@ function publishedSignal(present,absent){
   return observation(null,'Information technique');
  };
 }
-const signalRules=new Map([['spf',spfSignal],['dmarc',dmarcSignal],['dkim',dkimSignal],['https',httpsSignal],['hsts',hstsSignal],['csp',cspSignal],['headers',headerSignal],['dnssec',dnssecSignal],['caa',publishedSignal('Autorités de certification restreintes','Aucune restriction publiée')],['mta',publishedSignal('MTA-STS publié','MTA-STS non publié')],['tlsrpt',publishedSignal('Rapports TLS publiés','TLS-RPT non publié')]]);
+function lookalikeSignal(c){
+ if(c.status==='pass'){return observation(1,'Aucun sosie repéré');}
+ if(c.status==='warn'){return observation(0,'Sosie avec messagerie');}
+ if(c.status==='info'){return observation(null,'Domaines proches enregistrés');}
+ return observation(null,'Information technique');
+}
+const signalRules=new Map([['lookalike',lookalikeSignal],['spf',spfSignal],['dmarc',dmarcSignal],['dkim',dkimSignal],['https',httpsSignal],['hsts',hstsSignal],['csp',cspSignal],['headers',headerSignal],['dnssec',dnssecSignal],['caa',publishedSignal('Autorités de certification restreintes','Aucune restriction publiée')],['mta',publishedSignal('MTA-STS publié','MTA-STS non publié')],['tlsrpt',publishedSignal('Rapports TLS publiés','TLS-RPT non publié')]]);
 export function signal(c){
  if(!c||c.status==='unknown'){return observation(null,'À vérifier');}
  const rule=signalRules.get(c.key);

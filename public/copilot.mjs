@@ -1,4 +1,5 @@
 // Bouclier v2: deterministic, conservative evaluation of public observations.
+import {effectiveDmarc} from './mailauth.mjs';
 export const MODEL_VERSION='external-2.0';
 export const WEIGHTS={spf:20,dmarc:30,dkim:10,dnssec:5,https:15,hsts:5,csp:5,headers:10};
 const SCORED_STATUS=new Set(['pass','bad','warn']);
@@ -65,12 +66,13 @@ function spfFinding(c,raw){
  if(/Aucun SPF publié/i.test(raw)||c.status==='bad'){return finding('risk','élevée','Observation directe',1);}
  if(/(?:^|\s)-all(?:\s|"|$)/i.test(raw)){return favorable();}
  if(/(?:^|\s)\?all(?:\s|"|$)/i.test(raw)){return finding('risk','modérée','Politique neutre observée (?all)',2);}
- if(c.status==='warn'){return finding('review','modérée','Limitée — SPF récursif non vérifié',2);}
+ if(c.status==='warn'){return finding('review','modérée',/Recherches DNS/i.test(raw)?'Observation directe, includes vérifiés':'Limitée — SPF récursif non vérifié',2);}
  return null;
 }
 function dmarcFinding(c,raw){
- if(c.status==='bad'||/\bp\s*=\s*none\b/i.test(raw)){return finding('risk','élevée','Politique directe observée',1);}
- if(/\bp\s*=\s*(reject|quarantine)\b/i.test(raw)){return favorable();}
+ const e=effectiveDmarc(raw),how=e.inherited?'Politique héritée observée':'Politique directe observée';
+ if(c.status==='bad'||e.policy==='none'){return finding('risk','élevée',how,1);}
+ if(e.policy==='reject'||e.policy==='quarantine'){return favorable();}
  if(/Aucun DMARC direct/i.test(raw)){return finding('review','élevée','Limitée — héritage non vérifié',1);}
  return null;
 }
@@ -83,6 +85,7 @@ function specificFinding(c,raw){
  if(c.key==='spf'){return spfFinding(c,raw);}
  if(c.key==='dmarc'){return dmarcFinding(c,raw);}
  if(c.key==='https'&&c.status==='bad'){return finding('risk','élevée','Observation directe',1);}
+ if(c.key==='lookalike'&&c.status==='warn'){return finding('risk','modérée','Observation DNS : domaine proche avec messagerie',2);}
  if(c.key==='dnssec'&&/Aucun enregistrement DS/i.test(raw)){return finding('review','faible','Observation directe : aucun DS publié',3);}
  if(OBSERVED_WEB_KEYS.has(c.key)){return webFinding(c,raw);}
  return null;

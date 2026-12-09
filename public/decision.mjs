@@ -33,7 +33,7 @@ export function riskNumber(impact,likelihood){
  return {impact,likelihood,score:n,level:riskLevel(n)};
 }
 // Values are initial analyst hypotheses, not measured attack probabilities.
-export function technicalRisk(f){const impact=({spf:4,dmarc:4,dkim:4,https:4,dnssec:3,hsts:2,csp:3,headers:2,caa:2,mta:2,tlsrpt:1})[f.key]||2;const likelihood=f.provisional?2:3;return riskNumber(impact,likelihood)}
+export function technicalRisk(f){const impact=({spf:4,dmarc:4,dkim:4,https:4,dnssec:3,hsts:2,csp:3,headers:2,caa:2,mta:2,tlsrpt:1,lookalike:3})[f.key]||2;const likelihood=f.provisional?2:3;return riskNumber(impact,likelihood)}
 export function financial({daily,days,response,loss,turnover,nis,personal}){
  const num=x=>x===''||x==null?null:Number(x);
  const a=[daily,days,response,loss].map(num);const valid=n=>Number.isFinite(n)&&n>=0&&n<=1e12;
